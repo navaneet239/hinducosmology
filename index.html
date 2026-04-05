@@ -1,0 +1,2105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanātana Kālachakra — The Eternal Wheel of Time</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Sans+Devanagari:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #f0c96a;
+    --gold-dim: #7a5e24;
+    --saffron: #e07a30;
+    --deep-red: #8b1a1a;
+    --crimson: #b52c2c;
+    --teal: #2a7a7a;
+    --teal-light: #3ab8b8;
+    --deep-blue: #0d1b3e;
+    --void: #050810;
+    --night: #080c18;
+    --midnight: #0b1020;
+    --dawn: #1a1030;
+    --text-bright: #f0e8d0;
+    --text-mid: #c8b890;
+    --text-dim: #7a6a4a;
+    --lotus-pink: #c06080;
+    --vishnu-blue: #1a4080;
+    --shiva-white: #e8e0f0;
+    --green-life: #2a6040;
+    --green-life-light: #4aaa70;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--void);
+    color: var(--text-bright);
+    font-family: 'EB Garamond', serif;
+    font-size: 17px;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  /* ============ STARFIELD ============ */
+  #cosmos {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    background: white;
+    animation: twinkle linear infinite;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.4); }
+  }
+
+  /* ============ LAYOUT ============ */
+  #wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px 120px;
+  }
+
+  /* ============ HERO ============ */
+  #hero {
+    text-align: center;
+    padding: 80px 20px 60px;
+    position: relative;
+  }
+
+  .om-symbol {
+    font-size: 90px;
+    line-height: 1;
+    background: linear-gradient(135deg, var(--gold-light), var(--saffron), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 30px rgba(201,168,76,0.6));
+    display: block;
+    margin-bottom: 20px;
+    animation: pulse-glow 4s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { filter: drop-shadow(0 0 30px rgba(201,168,76,0.5)); }
+    50% { filter: drop-shadow(0 0 60px rgba(201,168,76,0.9)) drop-shadow(0 0 100px rgba(224,122,48,0.4)); }
+  }
+
+  .hero-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(22px, 4vw, 40px);
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    background: linear-gradient(to right, var(--gold-light), #fff8e8, var(--gold-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+  }
+
+  .hero-sub {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(12px, 2vw, 17px);
+    color: var(--gold-dim);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .hero-devanagari {
+    font-family: 'Noto Sans Devanagari', sans-serif;
+    font-size: clamp(14px, 2.5vw, 22px);
+    color: var(--text-mid);
+    opacity: 0.85;
+    margin-bottom: 32px;
+  }
+
+  .hero-desc {
+    max-width: 720px;
+    margin: 0 auto;
+    color: var(--text-mid);
+    font-style: italic;
+    font-size: 17px;
+    border-top: 1px solid var(--gold-dim);
+    border-bottom: 1px solid var(--gold-dim);
+    padding: 20px 0;
+  }
+
+  /* ============ NAV BAR ============ */
+  #nav-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(5,8,16,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--gold-dim);
+    padding: 0;
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 0;
+  }
+  #nav-bar::-webkit-scrollbar { display: none; }
+
+  .nav-item {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    padding: 12px 16px;
+    color: var(--text-dim);
+    cursor: pointer;
+    white-space: nowrap;
+    border-right: 1px solid rgba(122,94,36,0.2);
+    transition: all 0.3s;
+    text-decoration: none;
+    display: block;
+  }
+  .nav-item:hover {
+    color: var(--gold-light);
+    background: rgba(201,168,76,0.08);
+  }
+
+  /* ============ COSMOS METER ============ */
+  #cosmos-clock {
+    background: linear-gradient(135deg, #0a0f1e, #111828);
+    border: 1px solid var(--gold-dim);
+    border-radius: 4px;
+    padding: 32px;
+    margin: 40px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  #cosmos-clock::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.08) 0%, transparent 70%);
+  }
+
+  .clock-title {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .clock-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+
+  .clock-item {
+    background: rgba(201,168,76,0.05);
+    border: 1px solid rgba(201,168,76,0.15);
+    padding: 14px 18px;
+    border-radius: 2px;
+  }
+
+  .clock-label {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .clock-value {
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+    color: var(--gold-light);
+    font-weight: 700;
+  }
+
+  .clock-note {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-top: 2px;
+  }
+
+  .elapsed-bar-wrap {
+    margin-top: 24px;
+  }
+
+  .elapsed-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-bottom: 6px;
+  }
+
+  .elapsed-bar {
+    height: 6px;
+    background: rgba(201,168,76,0.1);
+    border-radius: 3px;
+    position: relative;
+    margin-bottom: 12px;
+  }
+
+  .elapsed-fill {
+    position: absolute;
+    left: 0; top: 0; height: 100%;
+    border-radius: 3px;
+    transition: width 1.5s ease;
+  }
+
+  /* ============ TIME UNITS TABLE ============ */
+  .time-units {
+    background: #090d1a;
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 28px;
+    margin: 40px 0;
+    border-radius: 2px;
+    overflow: scroll;
+  }
+
+  .units-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  @media (max-width: 600px) {
+    .units-grid { grid-template-columns: 1fr; }
+  }
+
+  .unit-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    border-bottom: 1px solid rgba(201,168,76,0.06);
+    gap: 16px;
+  }
+
+  .unit-row:hover { background: rgba(201,168,76,0.04); }
+
+  .unit-name {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    color: var(--gold-light);
+  }
+
+  .unit-dev {
+    font-family: 'Noto Sans Devanagari', sans-serif;
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+
+  .unit-val {
+    font-size: 13px;
+    color: var(--text-mid);
+    text-align: right;
+  }
+
+  /* ============ SECTION HEADERS ============ */
+  .era-header {
+    text-align: center;
+    padding: 60px 0 20px;
+    position: relative;
+  }
+
+  .era-number {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 72px;
+    color: rgba(201,168,76,0.06);
+    line-height: 1;
+    position: absolute;
+    top: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    pointer-events: none;
+    font-weight: 900;
+  }
+
+  .era-label {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    color: var(--saffron);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .era-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(18px, 3vw, 28px);
+    color: var(--gold-light);
+    margin-bottom: 8px;
+  }
+
+  .era-devanagari {
+    font-family: 'Noto Sans Devanagari', sans-serif;
+    font-size: 16px;
+    color: var(--text-dim);
+  }
+
+  .era-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 20px 0 40px;
+  }
+
+  .era-divider::before,
+  .era-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+  }
+
+  .era-gem {
+    width: 8px; height: 8px;
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  /* ============ TIMELINE EVENTS ============ */
+  .timeline {
+    position: relative;
+    padding-left: 0;
+  }
+
+  .tl-spine {
+    position: absolute;
+    left: 28px;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--gold-dim) 5%, var(--gold-dim) 95%, transparent);
+  }
+
+  .event {
+    position: relative;
+    padding: 0 0 0 72px;
+    margin-bottom: 32px;
+  }
+
+  .event-dot {
+    position: absolute;
+    left: 18px;
+    top: 20px;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    border: 2px solid;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    cursor: pointer;
+    transition: all 0.3s;
+    flex-shrink: 0;
+  }
+
+  .event-dot::after {
+    content: '';
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .event:hover .event-dot {
+    transform: scale(1.3);
+    box-shadow: 0 0 20px currentColor;
+  }
+
+  .event-card {
+    background: linear-gradient(135deg, rgba(10,14,28,0.9), rgba(8,11,22,0.95));
+    border: 1px solid rgba(201,168,76,0.12);
+    border-radius: 2px;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+
+  .event:hover .event-card {
+    border-color: rgba(201,168,76,0.3);
+  }
+
+  .event-header {
+    padding: 18px 22px 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    justify-content: space-between;
+  }
+
+  .event-meta {
+    flex: 1;
+  }
+
+  .event-date {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    margin-bottom: 4px;
+  }
+
+  .event-title-text {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(14px, 2vw, 18px);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .event-subtitle {
+    font-family: 'Noto Sans Devanagari', sans-serif;
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-top: 2px;
+  }
+
+  .toggle-icon {
+    width: 22px; height: 22px;
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--gold-dim);
+    font-size: 14px;
+    transition: all 0.3s;
+    margin-top: 4px;
+  }
+
+  .event-card.open .toggle-icon {
+    transform: rotate(180deg);
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .event-body {
+    display: none;
+    padding: 0 22px 22px;
+    border-top: 1px solid rgba(201,168,76,0.08);
+  }
+
+  .event-card.open .event-body {
+    display: block;
+  }
+
+  .body-section {
+    margin-top: 16px;
+  }
+
+  .body-section-title {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    color: var(--saffron);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .body-text {
+    color: var(--text-mid);
+    font-size: 16px;
+    line-height: 1.8;
+  }
+
+  .sub-events {
+    margin-top: 12px;
+  }
+
+  .sub-event {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(201,168,76,0.06);
+  }
+
+  .sub-event:last-child { border-bottom: none; }
+
+  .sub-icon {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 8px;
+  }
+
+  .sub-event-date {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    color: var(--gold-dim);
+    white-space: nowrap;
+    min-width: 120px;
+  }
+
+  .sub-event-text {
+    font-size: 15px;
+    color: var(--text-mid);
+    flex: 1;
+  }
+
+  .quote-block {
+    margin: 16px 0;
+    padding: 14px 20px;
+    border-left: 3px solid var(--gold-dim);
+    background: rgba(201,168,76,0.04);
+    font-style: italic;
+    color: var(--text-mid);
+    font-size: 15px;
+  }
+
+  .quote-source {
+    font-style: normal;
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-top: 6px;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.1em;
+  }
+
+  .facts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+    margin: 12px 0;
+  }
+
+  .fact-pill {
+    padding: 10px 14px;
+    border-radius: 2px;
+    border: 1px solid;
+    font-size: 13px;
+  }
+
+  .tag {
+    display: inline-block;
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    padding: 3px 8px;
+    border-radius: 1px;
+    margin: 3px 3px 3px 0;
+  }
+
+  /* ============ COLOR THEMES PER ERA ============ */
+  /* Transcendent / Brahman */
+  .c-brahman { border-color: #c0b0ff; color: #c0b0ff; }
+  .c-brahman .event-date { color: #c0b0ff; }
+  .c-brahman .event-title-text { color: #e0d8ff; }
+  .c-brahman .event-dot { border-color: #c0b0ff; color: #c0b0ff; }
+  .era-brahman::before { background: var(--deep-blue); }
+  .divider-brahman::before, .divider-brahman::after { background: rgba(192,176,255,0.3); }
+  .divider-brahman .era-gem { background: #c0b0ff; }
+  .tag-brahman { background: rgba(192,176,255,0.1); border: 1px solid rgba(192,176,255,0.3); color: #c0b0ff; }
+
+  /* Creation */
+  .c-creation { border-color: var(--gold); color: var(--gold); }
+  .c-creation .event-date { color: var(--gold); }
+  .c-creation .event-title-text { color: var(--gold-light); }
+  .c-creation .event-dot { border-color: var(--gold); color: var(--gold); }
+  .divider-creation::before, .divider-creation::after { background: rgba(201,168,76,0.4); }
+  .divider-creation .era-gem { background: var(--gold); }
+  .tag-creation { background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.3); color: var(--gold); }
+
+  /* Vishnu / Preservation */
+  .c-vishnu { border-color: var(--teal-light); color: var(--teal-light); }
+  .c-vishnu .event-date { color: var(--teal-light); }
+  .c-vishnu .event-title-text { color: #80e8e8; }
+  .c-vishnu .event-dot { border-color: var(--teal-light); color: var(--teal-light); }
+  .divider-vishnu::before, .divider-vishnu::after { background: rgba(58,184,184,0.3); }
+  .divider-vishnu .era-gem { background: var(--teal-light); }
+  .tag-vishnu { background: rgba(58,184,184,0.1); border: 1px solid rgba(58,184,184,0.3); color: var(--teal-light); }
+
+  /* Shiva */
+  .c-shiva { border-color: #b090d8; color: #b090d8; }
+  .c-shiva .event-date { color: #b090d8; }
+  .c-shiva .event-title-text { color: #d0b8f0; }
+  .c-shiva .event-dot { border-color: #b090d8; color: #b090d8; }
+  .divider-shiva::before, .divider-shiva::after { background: rgba(176,144,216,0.3); }
+  .divider-shiva .era-gem { background: #b090d8; }
+  .tag-shiva { background: rgba(176,144,216,0.1); border: 1px solid rgba(176,144,216,0.3); color: #b090d8; }
+
+  /* Treta Yuga / Rama */
+  .c-treta { border-color: var(--saffron); color: var(--saffron); }
+  .c-treta .event-date { color: var(--saffron); }
+  .c-treta .event-title-text { color: #f0a870; }
+  .c-treta .event-dot { border-color: var(--saffron); color: var(--saffron); }
+  .divider-treta::before, .divider-treta::after { background: rgba(224,122,48,0.3); }
+  .divider-treta .era-gem { background: var(--saffron); }
+  .tag-treta { background: rgba(224,122,48,0.1); border: 1px solid rgba(224,122,48,0.3); color: var(--saffron); }
+
+  /* Dvapara / Krishna */
+  .c-dvapara { border-color: #6090d8; color: #6090d8; }
+  .c-dvapara .event-date { color: #6090d8; }
+  .c-dvapara .event-title-text { color: #90b8f8; }
+  .c-dvapara .event-dot { border-color: #6090d8; color: #6090d8; }
+  .divider-dvapara::before, .divider-dvapara::after { background: rgba(96,144,216,0.3); }
+  .divider-dvapara .era-gem { background: #6090d8; }
+  .tag-dvapara { background: rgba(96,144,216,0.1); border: 1px solid rgba(96,144,216,0.3); color: #6090d8; }
+
+  /* Kali Yuga */
+  .c-kali { border-color: var(--crimson); color: var(--crimson); }
+  .c-kali .event-date { color: var(--crimson); }
+  .c-kali .event-title-text { color: #e06060; }
+  .c-kali .event-dot { border-color: var(--crimson); color: var(--crimson); }
+  .divider-kali::before, .divider-kali::after { background: rgba(181,44,44,0.3); }
+  .divider-kali .era-gem { background: var(--crimson); }
+  .tag-kali { background: rgba(181,44,44,0.1); border: 1px solid rgba(181,44,44,0.3); color: var(--crimson); }
+
+  /* ============ YUGA CHART ============ */
+  .yuga-chart {
+    margin: 40px 0;
+    background: #090d1a;
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 28px;
+    border-radius: 2px;
+  }
+
+  .yuga-bar {
+    display: flex;
+    height: 48px;
+    border-radius: 2px;
+    overflow: hidden;
+    margin: 16px 0 8px;
+    position: relative;
+  }
+
+  .yuga-seg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    position: relative;
+    overflow: hidden;
+    transition: filter 0.3s;
+    cursor: default;
+  }
+
+  .yuga-seg:hover { filter: brightness(1.3); }
+
+  .seg-satya { background: linear-gradient(to right, #4080c0, #2060a0); color: #c0d8f0; flex: 4; }
+  .seg-treta { background: linear-gradient(to right, #c08030, #a06020); color: #f0c880; flex: 3; }
+  .seg-dvapara { background: linear-gradient(to right, #7030a0, #502080); color: #d090e8; flex: 2; }
+  .seg-kali { background: linear-gradient(to right, #802020, #601010); color: #f06060; flex: 1; }
+
+  .yuga-seg span { 
+    text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0 8px;
+  }
+
+  .yuga-labels {
+    display: flex;
+  }
+
+  .yuga-label-item {
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+
+  /* Current position marker */
+  .current-marker {
+    position: relative;
+    height: 24px;
+    margin-top: 4px;
+  }
+
+  .current-arrow {
+    position: absolute;
+    width: 2px;
+    height: 20px;
+    background: #ff6060;
+    bottom: 0;
+  }
+
+  .current-arrow::after {
+    content: '▼ NOW';
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    color: #ff6060;
+    white-space: nowrap;
+    letter-spacing: 0.1em;
+  }
+
+  /* ============ MANVANTARA TABLE ============ */
+  .manvantara-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 16px 0;
+  }
+
+  .manvantara-table th {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .manvantara-table td {
+    padding: 9px 14px;
+    color: var(--text-mid);
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    vertical-align: top;
+  }
+
+  .manvantara-table tr.current-manu td {
+    background: rgba(201,168,76,0.06);
+    color: var(--gold-light);
+    font-weight: 500;
+  }
+
+  .manvantara-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+  .manu-name { font-family: 'Cinzel', serif; color: var(--gold-light); }
+
+  /* ============ RESEARCH BADGE ============ */
+  .research-note {
+    background: rgba(58,184,184,0.05);
+    border: 1px solid rgba(58,184,184,0.2);
+    border-radius: 2px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 14px;
+    color: #80d0d0;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .research-icon {
+    flex-shrink: 0;
+    width: 18px; height: 18px;
+    background: rgba(58,184,184,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    margin-top: 1px;
+  }
+
+  /* ============ FOOTER ============ */
+  #footer {
+    text-align: center;
+    padding: 60px 20px;
+    border-top: 1px solid var(--gold-dim);
+    margin-top: 80px;
+  }
+
+  .footer-om {
+    font-size: 40px;
+    color: var(--gold-dim);
+    margin-bottom: 12px;
+  }
+
+  .footer-text {
+    font-size: 14px;
+    color: var(--text-dim);
+    line-height: 1.8;
+  }
+
+  /* ============ SCROLL ANIMATION ============ */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 700px) {
+    .tl-spine { left: 16px; }
+    .event { padding-left: 48px; }
+    .event-dot { left: 6px; width: 18px; height: 18px; }
+    .sub-event { flex-direction: column; gap: 4px; }
+    .sub-event-date { min-width: unset; }
+  }
+
+  /* ============ SCROLLBAR ============ */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--void); }
+  ::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 3px; }
+
+  .section-anchor { scroll-margin-top: 60px; }
+
+  .highlight { color: var(--gold-light); font-weight: 500; }
+  .sanskrit { font-style: italic; color: var(--saffron); }
+</style>
+</head>
+<body>
+
+<!-- STARFIELD -->
+<div id="cosmos"></div>
+
+<div id="wrapper">
+
+<!-- ===== HERO ===== -->
+<div id="hero">
+  <span class="om-symbol">ॐ</span>
+  <div class="hero-title">Sanātana Kālachakra</div>
+  <div class="hero-sub">The Eternal Wheel of Time — Hindu Cosmic Timeline</div>
+  <div class="hero-devanagari">सनातन कालचक्र — ब्रह्माण्ड से कलियुग तक</div>
+  <p class="hero-desc">
+    A complete chronology of Hindu cosmology — from the primordial consciousness of Brahman, through the vast cycles of Kalpas and Manvantaras, through the sacred Puranic events of Sati, Tripura, the Avatāras, Rāmāyana, Mahābhārata, and into the present age — synthesizing Advaita Vedānta, Sāṃkhya, Purāṇic texts, and modern astronomical research.
+  </p>
+</div>
+
+<!-- NAV BAR -->
+<nav id="nav-bar">
+  <a class="nav-item" href="#brahman">Brahman</a>
+  <a class="nav-item" href="#time-units">Time Units</a>
+  <a class="nav-item" href="#current-pos">Current Position</a>
+  <a class="nav-item" href="#manvantaras">Manvantaras</a>
+  <a class="nav-item" href="#creation">Creation</a>
+  <a class="nav-item" href="#avatars-early">Early Avatāras</a>
+  <a class="nav-item" href="#shiva-events">Śiva Events</a>
+  <a class="nav-item" href="#ramayana">Rāmāyaṇa</a>
+  <a class="nav-item" href="#mahabharata">Mahābhārata</a>
+  <a class="nav-item" href="#kali-yuga">Kali Yuga</a>
+</nav>
+
+<!-- ===== COSMOS CLOCK ===== -->
+<div id="cosmos-clock" class="section-anchor" id="current-pos">
+  <div class="clock-title">☸ Current Cosmic Position — Where We Stand in Brahma's Day</div>
+  <div class="clock-grid">
+    <div class="clock-item">
+      <div class="clock-label">Brahma's Year</div>
+      <div class="clock-value">51st — 2nd Parārdha</div>
+      <div class="clock-note">Śvetavārāha Kalpa</div>
+    </div>
+    <div class="clock-item">
+      <div class="clock-label">Current Kalpa</div>
+      <div class="clock-value">Śvetavārāha Kalpa</div>
+      <div class="clock-note">The White Boar aeon — Brahma's current day</div>
+    </div>
+    <div class="clock-item">
+      <div class="clock-label">Current Manvantara</div>
+      <div class="clock-value">7th — Vaivasvata</div>
+      <div class="clock-note">Vaivasvata Manu (son of Vivasvat/Sūrya)</div>
+    </div>
+    <div class="clock-item">
+      <div class="clock-label">Current Mahāyuga</div>
+      <div class="clock-value">28th of 71</div>
+      <div class="clock-note">In this Manvantara cycle</div>
+    </div>
+    <div class="clock-item">
+      <div class="clock-label">Current Yuga</div>
+      <div class="clock-value">Kali Yuga (4th)</div>
+      <div class="clock-note">Began Feb 17/18, 3102 BCE</div>
+    </div>
+    <div class="clock-item">
+      <div class="clock-label">Kali Yuga Elapsed</div>
+      <div class="clock-value">~5,126 years</div>
+      <div class="clock-note">~426,874 years remain</div>
+    </div>
+    <div class="clock-item">
+      <div class="clock-label">Elapsed Since Kalpa Start</div>
+      <div class="clock-value">~1.97 Billion Years</div>
+      <div class="clock-note">of 4.32 billion total (45.6%)</div>
+    </div>
+    <div class="clock-item">
+      <div class="clock-label">Brahma's Total Lifespan</div>
+      <div class="clock-value">311.04 Trillion Years</div>
+      <div class="clock-note">100 Brahma years × 3.11 trillion/yr</div>
+    </div>
+  </div>
+
+  <div class="elapsed-bar-wrap">
+    <div class="elapsed-label">
+      <span>Start of Brahma's Life</span>
+      <span>Current Day (Kalpa: 45.6% elapsed)</span>
+      <span>End of Kalpa</span>
+    </div>
+    <div class="elapsed-bar">
+      <div class="elapsed-fill" style="width:50.5%; background: linear-gradient(to right, rgba(201,168,76,0.2), var(--gold));"></div>
+    </div>
+    <div class="elapsed-label">
+      <span>Satya Yuga</span>
+      <span>Treta</span>
+      <span>Dvāpara</span>
+      <span style="color:var(--crimson)">▼ Kali (NOW)</span>
+      <span>End of Kali</span>
+    </div>
+    <div class="elapsed-bar">
+      <div class="elapsed-fill" style="width:1.2%; background: var(--crimson);"></div>
+    </div>
+    <div style="font-size:12px; color: var(--text-dim); margin-top:4px;">We are only 1.19% into the current Kali Yuga (5,126 of 432,000 years elapsed)</div>
+  </div>
+</div>
+
+<!-- ===== TIME UNITS ===== -->
+<div class="era-header section-anchor" id="time-units">
+  <div class="era-label">Vedic Chronometry</div>
+  <div class="era-title">The Architecture of Cosmic Time</div>
+  <div class="era-devanagari">कालमान — Kālamāna</div>
+</div>
+<div class="era-divider divider-creation">
+  <div class="era-gem" style="background: var(--gold);"></div>
+</div>
+
+<div class="time-units reveal">
+  <div style="font-family:'Cinzel',serif; font-size:11px; letter-spacing:0.25em; color:var(--gold-dim); margin-bottom:16px; text-transform:uppercase;">Micro Units → Cosmic Units (Vishnu Purāṇa, Sūrya Siddhānta, Mātsya Purāṇa)</div>
+  <div class="units-grid">
+    <div>
+      <div class="unit-row">
+        <div><div class="unit-name">Paramāṇu</div><div class="unit-dev">परमाणु</div></div>
+        <div class="unit-val">~16.8 microseconds<br><span style="font-size:11px;color:var(--text-dim)">Smallest unit of time</span></div>
+      </div>
+      <div class="unit-row">
+        <div><div class="unit-name">Truti</div><div class="unit-dev">त्रुटि</div></div>
+        <div class="unit-val">~29.6 microseconds</div>
+      </div>
+      <div class="unit-row">
+        <div><div class="unit-name">Vedha</div><div class="unit-dev">वेध</div></div>
+        <div class="unit-val">100 Trutis ≈ 29.6 ms</div>
+      </div>
+      <div class="unit-row">
+        <div><div class="unit-name">Lava / Nimeṣa</div><div class="unit-dev">लव / निमेष</div></div>
+        <div class="unit-val">1 blink ≈ 0.2 seconds</div>
+      </div>
+      <div class="unit-row">
+        <div><div class="unit-name">Kāṣṭhā</div><div class="unit-dev">काष्ठा</div></div>
+        <div class="unit-val">15 Nimeṣa ≈ 3 seconds</div>
+      </div>
+      <div class="unit-row">
+        <div><div class="unit-name">Laghu / Kalā</div><div class="unit-dev">लघु / कला</div></div>
+        <div class="unit-val">15 Kāṣṭhā ≈ 1.6 min</div>
+      </div>
+      <div class="unit-row">
+        <div><div class="unit-name">Muhūrta</div><div class="unit-dev">मुहूर्त</div></div>
+        <div class="unit-val">30 Laghu = 48 minutes</div>
+      </div>
+      <div class="unit-row">
+        <div><div class="unit-name">Ahorātra (Day)</div><div class="unit-dev">अहोरात्र</div></div>
+        <div class="unit-val">30 Muhūrta = 24 hours</div>
+      </div>
+      <div class="unit-row">
+        <div><div class="unit-name">Māsa (Month)</div><div class="unit-dev">मास</div></div>
+        <div class="unit-val">30 Days</div>
+      </div>
+      <div class="unit-row">
+        <div><div class="unit-name">Samvatsara (Year)</div><div class="unit-dev">संवत्सर</div></div>
+        <div class="unit-val">12 Months = 365 days</div>
+      </div>
+    </div>
+    <div>
+      <div class="unit-row">
+        <div><div class="unit-name">Divya Varṣa</div><div class="unit-dev">दिव्य वर्ष</div></div>
+        <div class="unit-val">1 Divine Year<br><span style="font-size:11px;color:var(--text-dim)">= 360 human years</span></div>
+      </div>
+      <div class="unit-row" style="background:rgba(64,128,192,0.07);">
+        <div><div class="unit-name">Satya / Kṛta Yuga</div><div class="unit-dev">सत्य युग</div></div>
+        <div class="unit-val">4,800 divine yrs<br>= <span class="highlight">1,728,000</span> human yrs</div>
+      </div>
+      <div class="unit-row" style="background:rgba(201,130,48,0.07);">
+        <div><div class="unit-name">Tretā Yuga</div><div class="unit-dev">त्रेता युग</div></div>
+        <div class="unit-val">3,600 divine yrs<br>= <span class="highlight">1,296,000</span> human yrs</div>
+      </div>
+      <div class="unit-row" style="background:rgba(112,48,160,0.07);">
+        <div><div class="unit-name">Dvāpara Yuga</div><div class="unit-dev">द्वापर युग</div></div>
+        <div class="unit-val">2,400 divine yrs<br>= <span class="highlight">864,000</span> human yrs</div>
+      </div>
+      <div class="unit-row" style="background:rgba(128,32,32,0.07);">
+        <div><div class="unit-name">Kali Yuga</div><div class="unit-dev">कलि युग</div></div>
+        <div class="unit-val">1,200 divine yrs<br>= <span class="highlight">432,000</span> human yrs</div>
+      </div>
+      <div class="unit-row" style="background:rgba(201,168,76,0.07);">
+        <div><div class="unit-name">Mahāyuga / Caturyuga</div><div class="unit-dev">महायुग</div></div>
+        <div class="unit-val">12,000 divine yrs<br>= <span class="highlight">4,320,000</span> human yrs</div>
+      </div>
+      <div class="unit-row">
+        <div><div class="unit-name">Manvantara</div><div class="unit-dev">मन्वन्तर</div></div>
+        <div class="unit-val">71 Mahāyugas<br>= <span class="highlight">306,720,000</span> yrs</div>
+      </div>
+      <div class="unit-row" style="background:rgba(201,168,76,0.05); border-left:2px solid var(--gold);">
+        <div><div class="unit-name">Kalpa (Brahma's Day)</div><div class="unit-dev">कल्प</div></div>
+        <div class="unit-val">1,000 Mahāyugas<br>= <span class="highlight">4,320,000,000</span> yrs</div>
+      </div>
+      <div class="unit-row">
+        <div><div class="unit-name">Brahma Year</div><div class="unit-dev">ब्रह्म वर्ष</div></div>
+        <div class="unit-val">360 Brahma Days<br>= <span class="highlight">3.11 Trillion</span> yrs</div>
+      </div>
+      <div class="unit-row">
+        <div><div class="unit-name">Brahma Lifespan</div><div class="unit-dev">ब्रह्म आयु</div></div>
+        <div class="unit-val">100 Brahma Years<br>= <span class="highlight">311.04 Trillion</span> yrs</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="research-note" style="margin-top:20px;">
+    <div class="research-icon">★</div>
+    <div>
+      <strong>Scientific Parallel:</strong> One Kalpa (Brahma's Day) = 4.32 billion years. The age of Earth is ~4.54 billion years, and the age of the Universe is ~13.8 billion years (≈ 3.19 Kalpas). The current half-life of the Kalpa (~1.97 billion years elapsed) aligns remarkably with the emergence of complex multicellular life on Earth (~2 billion years ago). Many scholars — including Carl Sagan — noted that Hindu cosmology is unique among ancient traditions in proposing cosmic time scales consistent with modern astrophysics.
+    </div>
+  </div>
+</div>
+
+<!-- YUGA VISUALIZATION -->
+<div class="yuga-chart reveal">
+  <div style="font-family:'Cinzel',serif; font-size:11px; letter-spacing:0.25em; color:var(--gold-dim); margin-bottom:6px; text-transform:uppercase;">One Mahāyuga = 4,320,000 Years — The Four-Yuga Cycle</div>
+  <div style="font-size:14px; color:var(--text-dim); margin-bottom:14px;">The ratio is 4:3:2:1 — each yuga diminishes in dharma, lifespan, and cosmic virtue</div>
+  <div class="yuga-bar">
+    <div class="yuga-seg seg-satya"><span>Satya Yuga 1,728,000 yrs</span></div>
+    <div class="yuga-seg seg-treta"><span>Tretā Yuga 1,296,000 yrs</span></div>
+    <div class="yuga-seg seg-dvapara"><span>Dvāpara 864,000 yrs</span></div>
+    <div class="yuga-seg seg-kali"><span>Kali 432K</span></div>
+  </div>
+  <div style="display:flex; font-size:11px; color:var(--text-dim); margin-top:4px; padding:0;">
+    <div style="flex:4; text-align:center;">Golden Age — Dharma on 4 legs</div>
+    <div style="flex:3; text-align:center;">Silver Age — Dharma on 3</div>
+    <div style="flex:2; text-align:center;">Bronze — 2 legs</div>
+    <div style="flex:1; text-align:center; color:var(--crimson);">Iron — 1 leg</div>
+  </div>
+</div>
+
+<!-- MANVANTARA TABLE -->
+<div class="era-header section-anchor" id="manvantaras">
+  <div class="era-label">Cosmic Framework</div>
+  <div class="era-title">The 14 Manvantaras</div>
+  <div class="era-devanagari">चतुर्दश मन्वन्तर — The 14 Epochs of Manu</div>
+</div>
+<div class="era-divider divider-creation">
+  <div class="era-gem" style="background:var(--gold);"></div>
+</div>
+
+<div class="time-units reveal">
+  <div style="font-size:15px; color:var(--text-mid); margin-bottom:16px;">Each Kalpa (Brahma's Day) contains 14 Manvantaras, each ruled by a Manu and guarded by the seven Saptarishis. Each Manvantara spans 71 Mahāyugas = 306,720,000 years. Between Manvantaras are transitional periods (Sandhis) of 1,728,000 years (= one Satya Yuga).</div>
+  <table class="manvantara-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Manu</th>
+        <th>Indra</th>
+        <th>Key Saptarishis / Notes</th>
+        <th>Approx. Start from Kalpa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td><td class="manu-name">Svāyambhuva</td><td>Yajna</td><td>Marīci, Atri, Aṅgirā, Pulaha, Kratu, Pulastya, Vasiṣṭha. Brahma's mental son Manu; Brahma directly created the first human civilisation.</td><td>After 1,728,000 yrs (Sandhi)</td>
+      </tr>
+      <tr>
+        <td>2</td><td class="manu-name">Svārochiṣa</td><td>Rocana</td><td>Ūrja, Stambha, Prāṇa, Dattoli, Ṛṣabha, Nischara, Arvarivat. Viṣṇu took the Svarochisha avatar.</td><td>+306,720,000 yrs</td>
+      </tr>
+      <tr>
+        <td>3</td><td class="manu-name">Uttama</td><td>Suśānti</td><td>Pramada, Satyas, Jyotis, Datta, Niraya. Dharma flourished greatly.</td><td>+613,440,000 yrs</td>
+      </tr>
+      <tr>
+        <td>4</td><td class="manu-name">Tāmasa</td><td>Triśikha</td><td>Jyotirdhāma, Pṛthu, Kāvya, Chaitra, Agni, Vanaka, Pivara. Narasimha avatar hinted in texts.</td><td>+920,160,000 yrs</td>
+      </tr>
+      <tr>
+        <td>5</td><td class="manu-name">Raivata</td><td>Vibhu</td><td>Devabāhu, Sudhāma, Parjanya, Mahamuni, Suhotra, Hiranyaromā, Vedaśrī.</td><td>+1,226,880,000 yrs</td>
+      </tr>
+      <tr>
+        <td>6</td><td class="manu-name">Chākṣuṣa</td><td>Mantradruma</td><td>Sumedha, Virajā, Havishmat, Uttama, Madhu, Abhinaman, Sahiṣṇu.</td><td>+1,533,600,000 yrs</td>
+      </tr>
+      <tr class="current-manu">
+        <td><strong>7 ★</strong></td><td class="manu-name"><strong>Vaivasvata</strong></td><td><strong>Purandara (Indra)</strong></td><td><strong>Kashyapa, Atri, Vasiṣṭha, Viśvāmitra, Gautama, Jamadagni, Bharadvāja — the present Saptarishis. CURRENT MANVANTARA. Includes the Purāṇic events of Rāma, Kṛṣṇa, etc.</strong></td><td><strong>+1,840,320,000 yrs ← NOW in 28th Mahāyuga</strong></td>
+      </tr>
+      <tr>
+        <td>8</td><td class="manu-name">Sāvarṇi (future)</td><td>Bali (Mahābali will become Indra)</td><td>Gālava, Dīptimān, Paraśurāma, Aśvatthāma, Kṛpāchārya, Ṛṣyaśṛṅga, Vyāsa. Kalki avatar will appear at the END of present Kali Yuga, beginning of this manvantara.</td><td>+2,147,040,000 yrs</td>
+      </tr>
+      <tr>
+        <td>9–14</td><td class="manu-name">Dakṣa-Sāvarṇi through Bhautya</td><td>Future Indras</td><td>Future Manvantaras yet to come in this Kalpa. Each is described in Purāṇic texts with their presiding deities, though these ages have not yet arrived.</td><td>+2,453,760,000 to 4,320,000,000 yrs</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ========================================
+     SECTION: BRAHMAN / BEFORE CREATION
+     ======================================== -->
+<div class="era-header section-anchor" id="brahman">
+  <div class="era-number">∞</div>
+  <div class="era-label">Before All Time · Advaita Vedānta</div>
+  <div class="era-title">Para-Brahman — The Eternal Absolute</div>
+  <div class="era-devanagari">परब्रह्म — सच्चिदानन्द</div>
+</div>
+<div class="era-divider divider-brahman">
+  <div class="era-gem" style="background:#c0b0ff;"></div>
+</div>
+
+<div class="timeline reveal">
+  <div class="tl-spine"></div>
+
+  <div class="event" id="ev-brahman">
+    <div class="event-dot c-brahman"></div>
+    <div class="event-card c-brahman">
+      <div class="event-header" onclick="toggleEvent(this)">
+        <div class="event-meta">
+          <div class="event-date c-brahman">TIMELESS · NIRGUNA · BEYOND ALL KALPAS</div>
+          <div class="event-title-text c-brahman">Para-Brahman: The Primordial Consciousness</div>
+          <div class="event-subtitle">परब्रह्म · Nirguna Brahman · Advaita Vedānta</div>
+        </div>
+        <div class="toggle-icon">▾</div>
+      </div>
+      <div class="event-body">
+        <div class="body-section">
+          <div class="body-section-title">Advaita Vedānta — Śaṅkarācārya's Framework</div>
+          <div class="body-text">
+            According to <span class="sanskrit">Advaita Vedānta</span> as systematized by Ādi Śaṅkarācārya (c. 788–820 CE) — drawing on the Upaniṣads, Brahmasūtras, and Bhagavad Gītā — there exists only <span class="highlight">one ultimate reality</span>: <span class="sanskrit">Brahman</span>. Not a god, not a being, not a force — but pure, infinite, self-luminous consciousness itself.
+            <br><br>
+            Brahman is described as <span class="sanskrit">Sat-Chit-Ānanda</span> (सत्-चित्-आनन्द): pure existence (<em>sat</em>), pure consciousness (<em>chit</em>), and pure bliss (<em>ānanda</em>). It has no beginning, no end, no attributes (<span class="sanskrit">nirguṇa</span>), no form. It does not act, desire, or create — and yet, through its inscrutable <span class="sanskrit">Māyā</span> (cosmic illusion / creative power), the appearance of multiplicity arises.
+          </div>
+        </div>
+        <div class="quote-block">
+          "Brahma satyam jagan mithyā, jīvo brahmaiva nāparaḥ" — Brahman alone is real; the world is appearance; the individual soul is none other than Brahman.
+          <div class="quote-source">— Śaṅkarācārya, Vivekacūḍāmaṇi</div>
+        </div>
+        <div class="body-section">
+          <div class="body-section-title">The Two Aspects of Brahman</div>
+          <div class="body-text">
+            <strong>Nirguṇa Brahman</strong> (निर्गुण ब्रह्म) — The Absolute beyond all attributes. This is what the Upaniṣads call <span class="sanskrit">neti neti</span> ("not this, not this") — it cannot be grasped by thought, language, or even the finest concept. The Māṇḍūkya Upaniṣad points to this as the 4th state (<span class="sanskrit">Turīya</span>) — the witness beyond waking, dreaming, and deep sleep.
+            <br><br>
+            <strong>Saguṇa Brahman</strong> (सगुण ब्रह्म) — Brahman viewed through Māyā, now appearing as Īśvara (God with qualities). This is the <span class="sanskrit">Antaryāmin</span> (inner controller), the personal God who interacts with creation. In this aspect Brahman manifests as the Trimūrti: Brahmā (creator), Viṣṇu (preserver), Śiva/Maheśvara (destroyer-transformer).
+            <br><br>
+            <strong>Spanda</strong> (स्पन्द) — According to Kashmir Śaivism and the Spanda Kārikās, the first "pulse" or vibration of consciousness is <span class="sanskrit">Spanda</span>. This is the recognition that absolute stillness and absolute dynamism are not two different things — Śiva and Śakti are one.
+            <br><br>
+            The sacred syllable <strong>AUM (ॐ)</strong> represents this entire transition from unmanifest to manifest: the <em>A</em> is waking / creation, <em>U</em> is dreaming / preservation, <em>M</em> is deep sleep / dissolution, and the silence after AUM is Turīya — Para-Brahman itself.
+          </div>
+        </div>
+        <div class="facts-grid">
+          <div class="fact-pill" style="background:rgba(192,176,255,0.06); border-color:rgba(192,176,255,0.2); color:#c0b0ff;">
+            <div style="font-family:'Cinzel',serif; font-size:10px; margin-bottom:4px; letter-spacing:0.1em;">SOURCE</div>
+            Bṛhadāraṇyaka, Chāndogya, Māṇḍūkya Upaniṣads; Brahmasūtras; Vivekacūḍāmaṇi
+          </div>
+          <div class="fact-pill" style="background:rgba(192,176,255,0.06); border-color:rgba(192,176,255,0.2); color:#c0b0ff;">
+            <div style="font-family:'Cinzel',serif; font-size:10px; margin-bottom:4px; letter-spacing:0.1em;">DOCTRINE</div>
+            Advaita — Non-dual. Individual soul (Ātman) = Brahman. "Aham Brahmāsmi" — I am Brahman.
+          </div>
+          <div class="fact-pill" style="background:rgba(192,176,255,0.06); border-color:rgba(192,176,255,0.2); color:#c0b0ff;">
+            <div style="font-family:'Cinzel',serif; font-size:10px; margin-bottom:4px; letter-spacing:0.1em;">TEMPORAL STATUS</div>
+            Transcends all Kalpas, Manvantaras, Yugas. The Māyā-play of cosmos unfolds within Brahman like dreams in a sleeper — without disturbing the sleeper at all.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ========================================
+     SECTION: CREATION
+     ======================================== -->
+<div class="era-header section-anchor" id="creation">
+  <div class="era-number">I</div>
+  <div class="era-label">Sṛṣṭi — The Beginning of This Kalpa</div>
+  <div class="era-title">The Act of Creation</div>
+  <div class="era-devanagari">सृष्टि — ब्रह्माण्ड का आरम्भ</div>
+</div>
+<div class="era-divider divider-creation">
+  <div class="era-gem" style="background:var(--gold);"></div>
+</div>
+
+<div class="timeline reveal">
+  <div class="tl-spine"></div>
+
+  <div class="event">
+    <div class="event-dot c-creation"></div>
+    <div class="event-card c-creation">
+      <div class="event-header" onclick="toggleEvent(this)">
+        <div class="event-meta">
+          <div class="event-date c-creation">~4.32 BILLION YEARS AGO — START OF CURRENT KALPA</div>
+          <div class="event-title-text c-creation">Brahma Awakens — The Cosmic Dawn (Kalpa-Ādi)</div>
+          <div class="event-subtitle">हिरण्यगर्भ · Brahmā · The Cosmic Egg</div>
+        </div>
+        <div class="toggle-icon">▾</div>
+      </div>
+      <div class="event-body">
+        <div class="body-section">
+          <div class="body-section-title">The Purāṇic Account</div>
+          <div class="body-text">
+            At the beginning of each Kalpa, Viṣṇu awakens from his <span class="sanskrit">Yoganidrā</span> (cosmic sleep) on the infinite ocean of <span class="sanskrit">Śeṣa-Nāga</span> (the serpent Ananta). From Viṣṇu's navel emerges a golden lotus (<span class="sanskrit">Nābhi-Padma</span>), upon which Brahmā is born — the four-faced creator god who will shape the universe.
+            <br><br>
+            The <strong>Hiraṇyagarbha</strong> (हिरण्यगर्भ — "golden womb") is the cosmic egg or primordial being described in the Ṛg Veda (10.121). This is the first manifestation of cosmic intelligence — the seed of all space, time, and matter. The Sāṃkhya school identifies this with the first product of <span class="sanskrit">Prakṛti</span> stirring under the gaze of <span class="sanskrit">Puruṣa</span> — the <span class="sanskrit">Mahat-Tattva</span> (cosmic intellect), followed by <span class="sanskrit">Ahaṃkāra</span> (cosmic ego) and then the 23 elements.
+          </div>
+        </div>
+        <div class="quote-block">
+          "Hiraṇyagarbhaḥ samavartatāgre bhūtasya jātaḥ patireka āsīt" — In the beginning arose Hiraṇyagarbha, the only lord of all that was born. He upheld heaven and earth together.
+          <div class="quote-source">— Ṛgveda 10.121.1</div>
+        </div>
+        <div class="body-section">
+          <div class="body-section-title">The 26 Tattvas of Sāṃkhya — What Was Created</div>
+          <div class="body-text">
+            Creation unfolds in an ordered sequence: <strong>Puruṣa</strong> (pure consciousness, male) + <strong>Prakṛti</strong> (primordial matter, female, composed of 3 Guṇas: Sattva, Rajas, Tamas) → <strong>Mahat/Buddhi</strong> (cosmic intellect) → <strong>Ahaṃkāra</strong> (cosmic ego, three kinds) → <strong>5 Tanmātras</strong> (subtle essences: sound, touch, form, taste, smell) → <strong>5 Mahābhūtas</strong> (elements: ether, air, fire, water, earth) → <strong>5 Jñānendriyas</strong> (sense organs) → <strong>5 Karmendriyas</strong> (action organs) → <strong>Manas</strong> (mind). Total: 25 tattvas (Puruṣa + 24 evolutes of Prakṛti).
+          </div>
+        </div>
+        <div class="body-section">
+          <div class="body-section-title">Brahmā's Creation — The Pañca Sarga (Five Primordial Creations)</div>
+          <div class="body-text">
+            Brahmā creates in stages (described in Viṣṇu Purāṇa, Mārkaṇḍeya Purāṇa): (1) <em>Mahat-tattva and Ahaṃkāra</em> — cosmic intelligence; (2) <em>Tanmātras and Bhūtas</em> — subtle and gross elements; (3) <em>Vikāra Sarga</em> — senses and organs; (4) <em>Mukhya Sarga</em> — immovables (plants, mountains); (5) <em>Tiryak Sarga</em> — animals; (6) <em>Deva Sarga</em> — devas; (7) <em>Manuṣya Sarga</em> — humans; etc. Brahmā also mentally creates the <span class="sanskrit">Saptarṣis</span> (seven great sages: Marīci, Atri, Aṅgiras, Pulaha, Kratu, Pulastya, Vasiṣṭha) and the <span class="sanskrit">Prajāpatis</span> (lords of progeny) to help populate creation.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="event">
+    <div class="event-dot c-creation"></div>
+    <div class="event-card c-creation">
+      <div class="event-header" onclick="toggleEvent(this)">
+        <div class="event-meta">
+          <div class="event-date c-creation">EARLY KALPA — FIRST MANVANTARA</div>
+          <div class="event-title-text c-creation">The Brahma–Viṣṇu Dispute & The Jyotirlinga</div>
+          <div class="event-subtitle">ज्योतिर्लिङ्ग · Śiva reveals himself as the Infinite Light</div>
+        </div>
+        <div class="toggle-icon">▾</div>
+      </div>
+      <div class="event-body">
+        <div class="body-section">
+          <div class="body-section-title">The Primordial Argument — Who Is Supreme?</div>
+          <div class="body-text">
+            A foundational cosmic event described in the <span class="sanskrit">Śiva Purāṇa</span>, <span class="sanskrit">Liṅga Purāṇa</span>, and <span class="sanskrit">Skanda Purāṇa</span>: At the dawn of creation, Brahmā and Viṣṇu both claimed supremacy over the universe. Brahmā, as creator, believed himself the highest. Viṣṇu, as the sustainer and the source from whose navel Brahmā arose, claimed seniority.
+            <br><br>
+            Their argument escalated into a fierce confrontation. Then, suddenly, between them appeared a column of blinding fire — a <span class="highlight">pillar of light (Jyotirlinga) without beginning or end</span>, extending infinitely upward and downward, impossible to measure.
+          </div>
+        </div>
+        <div class="body-section">
+          <div class="body-section-title">The Test of the Infinite</div>
+          <div class="body-text">
+            Brahmā took the form of a swan (<span class="sanskrit">haṃsa</span>) and flew upward to find the top. Viṣṇu took the form of a boar (<span class="sanskrit">Varāha</span>) and dug downward to find the bottom. Both traveled for thousands of divine years and could not find the limits. Viṣṇu, humble and truthful, returned and admitted defeat. Brahmā, on the way up, encountered a <span class="sanskrit">ketakī</span> flower (<em>Pandanus</em>) falling from above — and falsely claimed it as a witness that he had reached the top.
+            <br><br>
+            Śiva was displeased at Brahmā's deception. He cursed Brahmā that he would never be worshipped with proper ritual in the mortal world (which is why Brahmā has almost no temples while Viṣṇu and Śiva have countless). Viṣṇu was praised for his honesty.
+            <br><br>
+            Śiva then revealed himself as the <span class="highlight">Liṅga of light</span> — the Mahāliṅga that permeates all existence — confirming that Śiva-Brahman is the ultimate ground of all. This is the origin of the <strong>12 Jyotirliṅgas</strong>, the most sacred Śiva shrines in India, which are considered manifestations of this infinite pillar of light.
+          </div>
+        </div>
+        <div class="facts-grid">
+          <div class="fact-pill" style="background:rgba(176,144,216,0.08); border-color:rgba(176,144,216,0.2); color:#b090d8;">
+            <div style="font-family:'Cinzel',serif;font-size:10px;margin-bottom:4px;">12 JYOTIRLIṄGAS</div>
+            Somnātha, Mallikārjuna, Mahākāleśvara (Ujjain), Oṃkāreśvara, Kedārnāth, Bhīmaśaṅkara, Viśvanātha (Kāśī), Tryambakeśvara, Vaidyanātha, Nāgeśvara, Rāmeśvaram, Gṛhṇeśvara
+          </div>
+          <div class="fact-pill" style="background:rgba(176,144,216,0.08); border-color:rgba(176,144,216,0.2); color:#b090d8;">
+            <div style="font-family:'Cinzel',serif;font-size:10px;margin-bottom:4px;">SOURCE TEXTS</div>
+            Śiva Purāṇa (Vidyeśvara Saṃhitā), Liṅga Purāṇa 1.17, Skanda Purāṇa, Kūrma Purāṇa
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ========================================
+     SECTION: EARLY AVATĀRAS
+     ======================================== -->
+<div class="era-header section-anchor" id="avatars-early">
+  <div class="era-number">II</div>
+  <div class="era-label">The Ten Avatāras of Viṣṇu · Daśāvatāra</div>
+  <div class="era-title">Cosmic Descents — Protection of Dharma</div>
+  <div class="era-devanagari">दशावतार — विष्णु के दस अवतार</div>
+</div>
+<div class="era-divider divider-vishnu">
+  <div class="era-gem" style="background:var(--teal-light);"></div>
+</div>
+
+<div class="timeline reveal">
+  <div class="tl-spine"></div>
+
+  <div class="event">
+    <div class="event-dot c-vishnu"></div>
+    <div class="event-card c-vishnu">
+      <div class="event-header" onclick="toggleEvent(this)">
+        <div class="event-meta">
+          <div class="event-date c-vishnu">SATYA YUGA — CURRENT KALPA · ~1.97–~4 BILLION YEARS AGO</div>
+          <div class="event-title-text c-vishnu">1st–4th Avatāra: Matsya, Kūrma, Varāha, Narasiṃha</div>
+          <div class="event-subtitle">मत्स्य · कूर्म · वराह · नरसिंह</div>
+        </div>
+        <div class="toggle-icon">▾</div>
+      </div>
+      <div class="event-body">
+        <div class="sub-events">
+          <div class="sub-event">
+            <div class="sub-icon" style="background:var(--teal-light);"></div>
+            <div>
+              <div class="sub-event-date">MATSYA — 1st Avatāra</div>
+              <div class="sub-event-text">Viṣṇu takes the form of a <strong>great fish</strong> to save the Vedas stolen by the demon <span class="sanskrit">Śaṅkhāsura (Hayagrīva)</span> from Brahmā while he slept. Viṣṇu also saves <span class="sanskrit">Vaivasvata Manu</span> (the ancestor of humanity) from a cosmic deluge (<span class="sanskrit">Pralaya</span>), towing his ark for years as the universe was recreated. This is strikingly parallel to the Sumerian and Biblical flood narratives, suggesting deep antiquity. The Matsya Purāṇa, Śatapatha Brāhmaṇa, and Mahābhārata all record variants. The Vedas were recovered and restored to Brahmā.</div>
+            </div>
+          </div>
+          <div class="sub-event">
+            <div class="sub-icon" style="background:var(--teal-light);"></div>
+            <div>
+              <div class="sub-event-date">KŪRMA — 2nd Avatāra · Samudra Manthan</div>
+              <div class="sub-event-text">Viṣṇu becomes a cosmic <strong>tortoise</strong> to support Mount Mandara, used as a churning rod in the <span class="sanskrit">Samudra Manthan</span> (churning of the cosmic ocean of milk). The devas and asuras churn together using the serpent Vāsuki as rope. 14 great treasures emerge: <em>Halāhala</em> (the world-destroying poison swallowed by Śiva — his throat turns blue, giving him the name <span class="sanskrit">Nīlakaṇṭha</span>), Surabhi (wish cow), Ucchaiḥśravā (divine horse), Airāvata (divine elephant), Kaustubha gem, Pārijāta tree, Rambhā (apsara), Varuṇī (goddess of wine), Dhanvantari (divine physician bearing amṛta), <span class="sanskrit">Śrī-Lakṣmī</span>, and finally <span class="sanskrit">Amṛta</span> (nectar of immortality). Viṣṇu then takes the Mohinī form to distribute amṛta only to the devas.</div>
+            </div>
+          </div>
+          <div class="sub-event">
+            <div class="sub-icon" style="background:var(--teal-light);"></div>
+            <div>
+              <div class="sub-event-date">VARĀHA — 3rd Avatāra · Earth Rescued</div>
+              <div class="sub-event-text">The asura <strong>Hiraṇyākṣa</strong> (brother of Hiraṇyakaśipu) dragged the Earth to the bottom of the cosmic ocean. Viṣṇu took the form of a massive <strong>cosmic boar</strong> (<span class="sanskrit">Mahāvarāha</span>), dived to the bottom of the primordial waters, slew Hiraṇyākṣa after a thousand-year battle, and lifted the Earth on his tusks. The recovered Earth is identified with the goddess <span class="sanskrit">Bhūdevī/Pṛthivī</span>. This event is connected to the Śvetavārāha Kalpa — our current cosmic day is named after this boar avatar.</div>
+            </div>
+          </div>
+          <div class="sub-event">
+            <div class="sub-icon" style="background:var(--teal-light);"></div>
+            <div>
+              <div class="sub-event-date">NARASIṂHA — 4th Avatāra · The Man-Lion</div>
+              <div class="sub-event-text"><strong>Hiraṇyakaśipu</strong>, Hiraṇyākṣa's brother, performed extreme tapas and obtained from Brahmā a boon: he could not be killed by man or beast, in day or night, inside or outside, on the earth or in the sky, by any weapon. He declared himself god and persecuted his own devotee son <strong>Prahlāda</strong>, who refused to stop worshipping Viṣṇu. Viṣṇu emerged as <span class="sanskrit">Narasiṃha</span> — half-man, half-lion — from a pillar at twilight (neither day nor night), at the threshold (neither inside nor outside), placed the demon on his lap (neither earth nor sky), and disemboweled him with his bare claws (no weapon). This event is celebrated as <strong>Narasiṃha Jayantī</strong>. Prahlāda's devotion is the central teaching of the <span class="sanskrit">Bhāgavata Purāṇa</span> (Skanda 7).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="event">
+    <div class="event-dot c-vishnu"></div>
+    <div class="event-card c-vishnu">
+      <div class="event-header" onclick="toggleEvent(this)">
+        <div class="event-meta">
+          <div class="event-date c-vishnu">TRETĀ YUGA — 28TH MAHĀYUGA · ~1,296,000 YEARS AGO (TRADITIONAL)</div>
+          <div class="event-title-text c-vishnu">5th Avatāra: Vāmana — The Dwarf Who Became the Cosmos</div>
+          <div class="event-subtitle">वामन अवतार · Trivikrama · Mahābali</div>
+        </div>
+        <div class="toggle-icon">▾</div>
+      </div>
+      <div class="event-body">
+        <div class="body-section">
+          <div class="body-text">
+            <strong>Mahābali</strong>, the righteous yet proud asura king — grandson of Prahlāda — performed such great yajñas and gave such limitless charity that he conquered all three worlds and displaced the devas. Aditi (mother of the devas) prayed to Viṣṇu, who took birth as <span class="sanskrit">Vāmana</span> — a small brahmin boy.
+            <br><br>
+            Vāmana approached Mahābali during a great sacrifice and asked for three paces of land. Despite warnings from his guru <span class="sanskrit">Śukrācārya</span>, the generous king agreed. Vāmana then expanded into <span class="sanskrit">Trivikrama</span> — his cosmic form — covering all three worlds in two steps. The third step he placed on Mahābali's head, pushing him to <span class="sanskrit">Pātāla</span> (the netherworld). Moved by Bali's devotion, Viṣṇu granted him rule of Pātāla and the boon that he would become <strong>Indra in the 8th Manvantara (Sāvarṇi)</strong>. The Kerala festival of <strong>Onam</strong> commemorates Mahābali's annual return to visit his people.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="event">
+    <div class="event-dot c-vishnu"></div>
+    <div class="event-card c-vishnu">
+      <div class="event-header" onclick="toggleEvent(this)">
+        <div class="event-meta">
+          <div class="event-date c-vishnu">LATE TRETĀ YUGA — 6TH AVATĀRA</div>
+          <div class="event-title-text c-vishnu">Paraśurāma — The Warrior Brahmin's 21 Conquests</div>
+          <div class="event-subtitle">परशुराम · चिरंजीवी · Exterminator of Kṣatriyas</div>
+        </div>
+        <div class="toggle-icon">▾</div>
+      </div>
+      <div class="event-body">
+        <div class="body-section">
+          <div class="body-text">
+            Son of sage Jamadagni and Reṇukā, <strong>Paraśurāma</strong> ("Rāma with the axe") is the sixth avatāra of Viṣṇu. The arrogant Kṣatriya king <span class="sanskrit">Kārtavīrya Arjuna (Sahasrārjuna)</span> — who had a thousand arms granted by the god Dattātreya — stole the divine wish-fulfilling cow Kāmadhenu from sage Jamadagni's hermitage. When Paraśurāma confronted him, the king's sons killed his father. Paraśurāma's grief turned to rage. He vowed to exterminate the Kṣatriya race <strong>21 times</strong> — filling the five lakes of <span class="sanskrit">Samantapañcaka</span> (Kurukṣetra) with their blood and propitiating his father's spirit.
+            <br><br>
+            Paraśurāma is one of the <span class="sanskrit">Chirañjīvīs</span> (immortals) — he is believed to still exist on Earth, dwelling at Mahendragiri. He also appears briefly in the Rāmāyaṇa (testing Rāma after the latter broke Śiva's bow at Sītā's svayaṃvara) and trained both Droṇa and Karṇa in the Mahābhārata era.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ========================================
+     SECTION: ŚIVA EVENTS
+     ======================================== -->
+<div class="era-header section-anchor" id="shiva-events">
+  <div class="era-number">III</div>
+  <div class="era-label">Śaiva Events · Across Multiple Manvantaras</div>
+  <div class="era-title">Śiva: From Dakṣa's Yajna to Tripura Dāha</div>
+  <div class="era-devanagari">दक्ष यज्ञ · त्रिपुरदाह · स्कन्द जन्म</div>
+</div>
+<div class="era-divider divider-shiva">
+  <div class="era-gem" style="background:#b090d8;"></div>
+</div>
+
+<div class="timeline reveal">
+  <div class="tl-spine"></div>
+
+  <div class="event">
+    <div class="event-dot c-shiva"></div>
+    <div class="event-card c-shiva">
+      <div class="event-header" onclick="toggleEvent(this)">
+        <div class="event-meta">
+          <div class="event-date c-shiva">SATYA YUGA — 1ST MANVANTARA ERA (TRADITIONAL)</div>
+          <div class="event-title-text c-shiva">Dakṣa's Yajña — The Immolation of Satī & 51 Śakti Pīṭhas</div>
+          <div class="event-subtitle">दक्ष यज्ञ · सती · 51 शक्तिपीठ</div>
+        </div>
+        <div class="toggle-icon">▾</div>
+      </div>
+      <div class="event-body">
+        <div class="body-section">
+          <div class="body-section-title">The Background</div>
+          <div class="body-text">
+            <strong>Dakṣa Prajāpati</strong> — one of Brahmā's mind-born sons and a presiding lord of creation — had a daughter named <strong>Satī</strong> (also called Dakṣāyaṇī). Despite Dakṣa's opposition — he considered Śiva an uncouth ascetic unsuitable for his refined family — Satī's devotion to Śiva was absolute. They married. Dakṣa's hostility toward Śiva never abated.
+          </div>
+        </div>
+        <div class="body-section">
+          <div class="body-section-title">The Great Yajna</div>
+          <div class="body-text">
+            Dakṣa organized a grand <span class="sanskrit">Bṛhaspati-Sava yajña</span> (a great Vedic sacrifice) and invited all the gods, sages, and notable beings — deliberately excluding Śiva and Satī. Satī, hearing of the sacrifice, insisted on attending despite Śiva's reluctance. Śiva tried to stop her, recounting the insult this would be, but Satī — driven by the desire to see her family — went.
+            <br><br>
+            At the sacrifice, Dakṣa publicly humiliated Śiva with vile insults in front of the assembly. Satī, unable to bear the dishonor to her husband, resolved to end her life. In the sacred fire (<span class="sanskrit">yogāgni</span>), she immolated herself through yogic power.
+          </div>
+        </div>
+        <div class="body-section">
+          <div class="body-section-title">Śiva's Grief and Vīrabhadra's Fury</div>
+          <div class="body-text">
+            When news reached Śiva, his grief was beyond measure. He took Satī's charred body on his shoulder and wandered the cosmos in anguish performing the <span class="sanskrit">Tāṇḍava</span> — a fearful dance of grief and fury. The very stability of the universe was threatened.
+            <br><br>
+            From his matted hair (or from a lock he pulled in grief), Śiva created <strong>Vīrabhadra</strong> — a being of terrible power — and sent him with an army to destroy Dakṣa's sacrifice. Vīrabhadra decapitated Dakṣa, tore out Indra's teeth, cut off Bhaga's eyes, and wreaked havoc. Other accounts mention that Śiva himself arrived and destroyed the yajna. Brahmā, Viṣṇu, and other gods interceded. Śiva relented. Dakṣa was restored to life with a <strong>goat's head</strong> (his original head had been thrown into the yajna fire). The disrupted sacrifice was completed in altered form.
+          </div>
+        </div>
+        <div class="body-section">
+          <div class="body-section-title">Viṣṇu's Sudarśana Chakra & The 51 Śakti Pīṭhas</div>
+          <div class="body-text">
+            Śiva, still carrying Satī's body, could not be consoled. To free him from grief and protect cosmic order, <strong>Viṣṇu deployed his Sudarśana Chakra</strong> (discus). As Śiva wandered, the Chakra cut Satī's body into pieces. Various accounts give 51, 64, or 108 pieces — the most common is <strong>51</strong>.
+            <br><br>
+            Wherever a body-part of Satī fell, a sacred <span class="sanskrit">Śakti Pīṭha</span> (power seat of the Goddess) arose. These are among the most sacred pilgrimage sites in the Hindu tradition:
+          </div>
+        </div>
+        <div class="facts-grid">
+          <div class="fact-pill" style="background:rgba(176,144,216,0.08); border-color:rgba(176,144,216,0.2); color:#d0b8f0; font-size:12px;">
+            <strong>Kamarupa (Guwahati)</strong> — Satī's yoni; Kāmākhyā Devī — most powerful of all pīṭhas
+          </div>
+          <div class="fact-pill" style="background:rgba(176,144,216,0.08); border-color:rgba(176,144,216,0.2); color:#d0b8f0; font-size:12px;">
+            <strong>Vārāṇasī</strong> — Satī's earrings fell here; Viśālākṣī Devī
+          </div>
+          <div class="fact-pill" style="background:rgba(176,144,216,0.08); border-color:rgba(176,144,216,0.2); color:#d0b8f0; font-size:12px;">
+            <strong>Kolkata</strong> — Satī's right toe; Kālikā / Kālīghāṭa Devī
+          </div>
+          <div class="fact-pill" style="background:rgba(176,144,216,0.08); border-color:rgba(176,144,216,0.2); color:#d0b8f0; font-size:12px;">
+            <strong>Vaidhyanāth (Jharkhand)</strong> — Satī's heart; Jayā Devī
+          </div>
+          <div class="fact-pill" style="background:rgba(176,144,216,0.08); border-color:rgba(176,144,216,0.2); color:#d0b8f0; font-size:12px;">
+            <strong>Nāinādevī (Himachal)</strong> — Satī's eyes; Nainā Devī
+          </div>
+          <div class="fact-pill" style="background:rgba(176,144,216,0.08); border-color:rgba(176,144,216,0.2); color:#d0b8f0; font-size:12px;">
+            <strong>51 Pīṭhas total</strong> — spanning India, Nepal, Bangladesh, Pakistan, Tibet, Sri Lanka
+          </div>
+        </div>
+        <div class="body-section">
+          <div class="body-section-title">The Rebirth of Satī as Pārvatī</div>
+          <div class="body-text">
+            Satī reincarnated as <strong>Pārvatī</strong>, daughter of the mountain king <span class="sanskrit">Himavat</span> and <span class="sanskrit">Menā</span>. Her name means "daughter of the mountain" (Parvata = mountain). This sets the stage for the next great Śaiva event — the birth of Skanda.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="event">
+    <div class="event-dot c-shiva"></div>
+    <div class="event-card c-shiva">
+      <div class="event-header" onclick="toggleEvent(this)">
+        <div class="event-meta">
+          <div class="event-date c-shiva">SATYA / EARLY TRETĀ YUGA ERA</div>
+          <div class="event-title-text c-shiva">Tārakāsura, Kāma's Incineration, & the Birth of Skanda</div>
+          <div class="event-subtitle">तारकासुर वध · काम भस्म · स्कन्द जन्म</div>
+        </div>
+        <div class="toggle-icon">▾</div>
+      </div>
+      <div class="event-body">
+        <div class="body-section">
+          <div class="body-text">
+            The asura <strong>Tārakāsura</strong> obtained a boon from Brahmā that he could only be killed by the son of Śiva — who was then deep in utter solitary meditation (<span class="sanskrit">tapas</span>) and showed no interest in marriage. Tārakāsura thus terrorized the gods, knowing no such son could be born. The devas, desperate, sent <strong>Kāmadeva</strong> (the god of love/desire, analogous to Eros/Cupid) to disrupt Śiva's meditation and make him fall in love with Pārvatī.
+            <br><br>
+            Kāmadeva shot his five flower-arrows at Śiva during meditation. Śiva's third eye opened and <strong>reduced Kāmadeva to ash</strong> in an instant (<span class="sanskrit">Kāma-dāhana</span>). Kāmadeva's wife Rati (<span class="sanskrit">Rati devī</span>) wept bitterly. Yet the arrow's effect had been felt — Śiva felt a stirring.
+            <br><br>
+            Meanwhile, Pārvatī performed extreme <span class="sanskrit">tapas</span> of her own — standing on one leg, submerged in water, sitting amid fire — to win Śiva's heart. Eventually Śiva accepted her and they married in a cosmic ceremony attended by all the devas. Later, Kāma was restored as <span class="sanskrit">Ananga</span> (formless) — his effect present everywhere but without a body.
+            <br><br>
+            Śiva and Pārvatī's son <strong>Kārttikeya / Skanda / Murugan</strong> was born — carried by the Gaṅgā, nurtured by the six Kṛttikā stars (Pleiades), born with six heads. He led the devas to victory against Tārakāsura, slaying him with his lance (<span class="sanskrit">Vel / Śakti</span>). Skanda is the supreme deity of the Tamil tradition and one of the most widely worshipped gods in South and Southeast Asia.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="event">
+    <div class="event-dot c-shiva"></div>
+    <div class="event-card c-shiva">
+      <div class="event-header" onclick="toggleEvent(this)">
+        <div class="event-meta">
+          <div class="event-date c-shiva">EARLY TRETĀ YUGA ERA — SONS OF TĀRAKĀSURA</div>
+          <div class="event-title-text c-shiva">Tripura Dāha — Śiva Destroys the Three Cities</div>
+          <div class="event-subtitle">त्रिपुरदाह · त्रिपुरान्तक · Tripurāntaka Śiva</div>
+        </div>
+        <div class="toggle-icon">▾</div>
+      </div>
+      <div class="event-body">
+        <div class="body-section">
+          <div class="body-section-title">The Three Asura Cities</div>
+          <div class="body-text">
+            The three sons of Tārakāsura — <strong>Tārakākṣa, Vidyunmālī, and Kamalākṣa</strong> — appeased Brahmā through terrible austerities. Brahmā granted them three magnificent flying cities: one of gold (in the heavens), one of silver (in the sky), and one of iron (on Earth), built by the divine architect <span class="sanskrit">Maya Dānava</span>. The cities were collectively called <strong>Tripura</strong> (the Three Cities).
+            <br><br>
+            The boon stipulated that the three cities could only be destroyed simultaneously by a single arrow fired by one being, when the three cities came into perfect celestial alignment once in a thousand years. They were also given a lake of nectar that revived any slain asura. Protected by these boons, the three asuras conquered the universe and drove the devas from their positions.
+          </div>
+        </div>
+        <div class="body-section">
+          <div class="body-section-title">Śiva as Tripurāntaka — The Cosmic Archer</div>
+          <div class="body-text">
+            The devas prayed to Śiva. A cosmic chariot was constructed: the <strong>Earth as the chariot body</strong>, the Sun and Moon as its wheels, Mount Meru as the bow, the serpent Vāsuki as the bowstring, Viṣṇu as the arrow, Agni and Vāyu as the arrowhead. Brahmā became the charioteer.
+            <br><br>
+            When the three cities aligned in the sky — at a rare cosmic conjunction — Śiva released his single arrow. It ignited and consumed all three cities in a cosmic fire, reducing Tripura to ash. This event is celebrated as <strong>Tripurī Pūrṇimā</strong> (the full moon day of Kārttika month), one of the most sacred days in the Hindu calendar. Śiva received the name <span class="sanskrit">Tripurāntaka</span> (Destroyer of Tripura) and is depicted in this form with a bow in some iconic sculptures, including the great Ellora cave reliefs.
+          </div>
+        </div>
+        <div class="quote-block">
+          "Sa ekena śareṇa tripurān agni-tejasā bhasmī-cakāra bhagavān — The Lord burned the three cities to ash with a single fire-infused arrow."
+          <div class="quote-source">— Śiva Purāṇa, Rudra Saṃhitā, Yuddha Khaṇḍa</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ========================================
+     SECTION: RĀMĀYAṆA
+     ======================================== -->
+<div class="era-header section-anchor" id="ramayana">
+  <div class="era-number">IV</div>
+  <div class="era-label">Tretā Yuga — 28th Mahāyuga · 7th Manvantara</div>
+  <div class="era-title">The Rāmāyaṇa — The 7th Avatāra</div>
+  <div class="era-devanagari">रामायण · त्रेता युग · श्री रामचन्द्र</div>
+</div>
+<div class="era-divider divider-treta">
+  <div class="era-gem" style="background:var(--saffron);"></div>
+</div>
+
+<div class="timeline reveal">
+  <div class="tl-spine"></div>
+
+  <div class="event">
+    <div class="event-dot c-treta"></div>
+    <div class="event-card c-treta">
+      <div class="event-header" onclick="toggleEvent(this)">
+        <div class="event-meta">
+          <div class="event-date c-treta">~5114 BCE (Bhatnagar/Planetarium) · ~7119 BCE (Bhatt) · Traditional: 880,000 years ago in Tretā</div>
+          <div class="event-title-text c-treta">Birth of Śrī Rāma — Rāma Navamī</div>
+          <div class="event-subtitle">राम जन्म · अयोध्या · दशरथ पुत्र</div>
+        </div>
+        <div class="toggle-icon">▾</div>
+      </div>
+      <div class="event-body">
+        <div class="body-section">
+          <div class="body-section-title">Astronomical Dating — The Research</div>
+          <div class="body-text">
+            The Vālmīki Rāmāyaṇa (Bāla Kāṇḍa 1.18.8-9) precisely records the planetary positions at Rāma's birth: <strong>Sun in Aries, Saturn in Libra, Jupiter in Cancer, Venus in Pisces, Mars in Capricorn; Moon in Punarvasu nakṣatra; Cancer rising; the 9th tithi of Śukla Pakṣa, Caitra month</strong>.
+            <br><br>
+            <strong>Pushkar Bhatnagar (2004)</strong>, using the Planetarium Gold software, matched these exact conditions to <span class="highlight">January 10, 5114 BCE at 12:30 PM, Ayodhyā (25°N, 81°E)</span>. The entire sequence of subsequent events (Rāma's exile at age 25, solar eclipse during Khar-Dūṣaṇa battle on Oct 7, 5077 BCE; Hanumān's Lanka visit Sept 12, 5076 BCE; Rāvaṇa's death Dec 4, 5076 BCE; return to Ayodhyā Jan 2, 5075 BCE) also align when computed.
+            <br><br>
+            <strong>Researcher Bhatt</strong> using corrected Vedic astronomical methods places Rāma's birth at <span class="highlight">February 22, 7119 BCE</span> and Rāvaṇa's death at January 2, 7079 BCE.
+            <br><br>
+            <strong>Traditional Purāṇic view:</strong> Rāma appeared at the end of Tretā Yuga (~1.3 million years ago). The discrepancy arises from whether one takes the full cosmic Yuga durations literally or interprets them as compressed symbolic cycles.
+          </div>
+        </div>
+        <div class="research-note">
+          <div class="research-icon">★</div>
+          <div>The Rāma Setu (Adam's Bridge) between Rāmeśvaram and Sri Lanka is a geological sandbar. Dr. Rajiv Nigam (National Institute of Oceanography) found that sea levels were ~3m lower between 7000–7200 years ago (coinciding with ~5100 BCE), making a land crossing physically plausible at that period — consistent with Bhatnagar's dating.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="event">
+    <div class="event-dot c-treta"></div>
+    <div class="event-card c-treta">
+      <div class="event-header" onclick="toggleEvent(this)">
+        <div class="event-meta">
+          <div class="event-date c-treta">RĀMA'S LIFE — KEY EVENTS</div>
+          <div class="event-title-text c-treta">The Complete Rāmāyaṇa Timeline</div>
+          <div class="event-subtitle">बालकाण्ड से उत्तरकाण्ड</div>
+        </div>
+        <div class="toggle-icon">▾</div>
+      </div>
+      <div class="event-body">
+        <div class="sub-events">
+          <div class="sub-event">
+            <div class="sub-icon" style="background:var(--saffron);"></div>
+            <div>
+              <div class="sub-event-date">Birth (~5114 BCE)</div>
+              <div class="sub-event-text"><strong>Rāma</strong> born to King Daśaratha (Raghu dynasty) and Kauśalyā in Ayodhyā. His brothers: Bharata (son of Kaikeyī), and the twins Lakṣmaṇa and Śatrughna (sons of Sumitrā). Rāma is the 7th avatāra of Viṣṇu, sent to destroy the demon king Rāvaṇa, who had obtained boons that protected him from all beings except humans.</div>
+            </div>
+          </div>
+          <div class="sub-event">
+            <div class="sub-icon" style="background:var(--saffron);"></div>
+            <div>
+              <div class="sub-event-date">Sage Viśvāmitra's Mission (~5095 BCE)</div>
+              <div class="sub-event-text">The sage Viśvāmitra requests the young Rāma (age ~16) to protect his yajña from demons Mārīca and Subāhu. Rāma and Lakṣmaṇa accompany him. In the forest, Rāma defeats the demoness <span class="sanskrit">Tāṭakā</span>. He receives many divine weapons (<span class="sanskrit">astras</span>) from Viśvāmitra.</div>
+            </div>
+          </div>
+          <div class="sub-event">
+            <div class="sub-icon" style="background:var(--saffron);"></div>
+            <div>
+              <div class="sub-event-date">Sītā's Svayaṃvara — Breaking of Śiva's Bow</div>
+              <div class="sub-event-text">At King Janaka's court in Mithilā, Rāma lifts and breaks the divine bow of Śiva (<span class="sanskrit">Śiva Dhanuṣa</span>) that no one else could even move — winning Sītā's hand. Paraśurāma appears, challenges Rāma, is humbled, and acknowledges him. Rāma marries Sītā; his brothers marry Sītā's sisters and cousins.</div>
+            </div>
+          </div>
+          <div class="sub-event">
+            <div class="sub-icon" style="background:var(--saffron);"></div>
+            <div>
+              <div class="sub-event-date">14-Year Exile (~5089 BCE — ~5075 BCE)</div>
+              <div class="sub-event-text">King Daśaratha, bound by a boon to Queen Kaikeyī, exiles Rāma for 14 years and crowns Bharata. Rāma, Sītā, and Lakṣmaṇa depart for the forest. The grief-stricken Daśaratha dies. Bharata refuses the throne, placing Rāma's sandals on it and ruling as regent from Nandigrāma. The exile leads the three through Chitrakūṭa, Daṇḍakāraṇya, Pañcavaṭī (Nāsik), Kiṣkindhā, and finally toward Laṅkā.</div>
+            </div>
+          </div>
+          <div class="sub-event">
+            <div class="sub-icon" style="background:var(--saffron);"></div>
+            <div>
+              <div class="sub-event-date">Sītā's Abduction (~5077 BCE)</div>
+              <div class="sub-event-text">Rāvaṇa (King of Laṅkā, a Rākṣasa of the lineage of Pulastya, born of brahmin father Viśravā and rākṣasī mother Kaikasī) orchestrates a golden deer illusion via Mārīca to separate Rāma and Lakṣmaṇa, then abducts Sītā across the sky in his Puṣpaka Vimāna. The vulture king <span class="sanskrit">Jaṭāyu</span> fights to save Sītā and is mortally wounded. Sītā is imprisoned in the <span class="sanskrit">Aśoka Vāṭikā</span> in Laṅkā.</div>
+            </div>
+          </div>
+          <div class="sub-event">
+            <div class="sub-icon" style="background:var(--saffron);"></div>
+            <div>
+              <div class="sub-event-date">Alliance with Sugrīva & Hanumān</div>
+              <div class="sub-event-text">Rāma meets the exiled Vānara king <strong>Sugrīva</strong> at Ṛṣyamūka hill (near modern Hampi, Karnataka). Rāma kills the usurper Vāli (Sugrīva's brother) with an arrow from hiding — a morally complex act long discussed in Hindu philosophy. Sugrīva becomes king and allies with Rāma. The mighty <strong>Hanumān</strong> — son of Vāyu and devotee incarnate — leaps the ocean to Laṅkā (Sept 12, 5076 BCE per Bhatnagar), locates Sītā, delivers Rāma's ring, and burns Laṅkā's streets.</div>
+            </div>
+          </div>
+          <div class="sub-event">
+            <div class="sub-icon" style="background:var(--saffron);"></div>
+            <div>
+              <div class="sub-event-date">Rāma Setu — Bridge to Laṅkā</div>
+              <div class="sub-event-text">The Vānara army constructs a bridge (<span class="sanskrit">Nala-Setu / Rāma Setu</span>) across the ocean from Rāmeśvaram to Laṅkā in 5 days, using stones inscribed with Rāma's name that float. Modern satellite imagery shows a geological feature (Adam's Bridge) in the Palk Strait at approximately 3m depth, consistent with ~5100 BCE sea levels.</div>
+            </div>
+          </div>
+          <div class="sub-event">
+            <div class="sub-icon" style="background:var(--saffron);"></div>
+            <div>
+              <div class="sub-event-date">Battle of Laṅkā & Rāvaṇa-Vadha (~Dec 4, 5076 BCE)</div>
+              <div class="sub-event-text">An epic war. Rāvaṇa's brothers Vibhīṣaṇa (righteous, defects to Rāma's side) and Kumbhakarṇa (a giant who sleeps 6 months and fights on the side of his brother) both die. Rāvaṇa's sons Indrajit (Meghanāda), who had defeated Indra himself, is killed by Lakṣmaṇa. Finally, Rāvaṇa — riding his divine chariot — battles Rāma in a tremendous duel. Rāma uses the Brahmāstra (gifted by sage Agastya — the Āditya Hṛdayam prayer energizes Rāma), fires the <span class="sanskrit">Brahmā-astra</span> into Rāvaṇa's navel — the source of his immortality — and kills him. Sītā is rescued. Agni (fire god) testifies to Sītā's purity.</div>
+            </div>
+          </div>
+          <div class="sub-event">
+            <div class="sub-icon" style="background:var(--saffron);"></div>
+            <div>
+              <div class="sub-event-date">Return & Rāma Rājya (~Jan 2, 5075 BCE)</div>
+              <div class="sub-event-text">Rāma, Sītā, and Lakṣmaṇa return to Ayodhyā in the Puṣpaka Vimāna, completing exactly 14 years of exile. The city is illuminated with oil lamps — this is the origin of <strong>Dīpāvalī</strong> (Diwali), still celebrated annually. Rāma is crowned king of Ayodhyā. His reign — <span class="sanskrit">Rāma Rājya</span> — is described as a golden era of peace, prosperity, justice, and dharma, where no one died before their time and the earth was bountiful. Rāma is said to have ruled for 11,000 years.</div>
+            </div>
+          </div>
+        </div>
+        <div class="research-note" style="margin-top:16px;">
+          <div class="research-icon">⚑</div>
+          <div><strong>The Rāmāyaṇa's Cosmic Significance:</strong> For Advaita Vedānta, Rāma represents the Ātman (pure self) journeying through the world of Māyā (symbolized by the forest exile), with Sītā representing the divine Śakti/Consciousness — temporarily veiled (Rāvaṇa's abduction = Māyā's grip on consciousness). The return to Ayodhyā is liberation (Mokṣa). Philosophically, the Rāmāyaṇa operates simultaneously as history, cosmology, and spiritual allegory.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ========================================
+     SECTION: MAHĀBHĀRATA
+     ======================================== -->
+<div class="era-header section-anchor" id="mahabharata">
+  <div class="era-number">V</div>
+  <div class="era-label">Dvāpara Yuga → Kali Yuga Transition</div>
+  <div class="era-title">The Mahābhārata — The 8th Avatāra</div>
+  <div class="era-devanagari">महाभारत · द्वापर युग · श्री कृष्ण</div>
+</div>
+<div class="era-divider divider-dvapara">
+  <div class="era-gem" style="background:#6090d8;"></div>
+</div>
+
+<div class="timeline reveal">
+  <div class="tl-spine"></div>
+
+  <div class="event">
+    <div class="event-dot c-dvapara"></div>
+    <div class="event-card c-dvapara">
+      <div class="event-header" onclick="toggleEvent(this)">
+        <div class="event-meta">
+          <div class="event-date c-dvapara">~3228 BCE (Traditional Janmashtami Calculation)</div>
+          <div class="event-title-text c-dvapara">Birth of Śrī Kṛṣṇa — Janmāṣṭamī</div>
+          <div class="event-subtitle">कृष्ण जन्म · मथुरा · वसुदेव-देवकी</div>
+        </div>
+        <div class="toggle-icon">▾</div>
+      </div>
+      <div class="event-body">
+        <div class="body-section">
+          <div class="body-text">
+            <strong>Kṛṣṇa</strong> was born as the 8th son of Devakī and Vasudeva in Mathurā, at midnight on the 8th day of the dark fortnight of Śrāvaṇa month. His uncle <strong>Kaṃsa</strong> — who had imprisoned Devakī and Vasudeva after a divine prophecy that her 8th son would kill him — had killed the first six children. The 7th (Balarāma/Saṅkarṣaṇa) was transferred to Rohiṇī's womb. Kṛṣṇa was born at midnight; the prison locks opened, guards fell asleep, and Vasudeva carried the infant across the flooded Yamunā river (the serpent Ādiśeṣa shielded them), exchanging him with the newborn daughter of Nanda and Yaśodā in Gokula. Kṛṣṇa grew up among the cowherds (<span class="sanskrit">Gopas</span>) of Vraja/Vṛndāvana.
+          </div>
+        </div>
+        <div class="facts-grid">
+          <div class="fact-pill" style="background:rgba(96,144,216,0.08); border-color:rgba(96,144,216,0.2); color:#90b8f8;">
+            <strong>Astronomical Dating:</strong> The planetary positions at Kṛṣṇa's birth — as recorded in the Bhāgavata — have been computed to align with ~3228 BCE per traditional Janmashtami calculation
+          </div>
+          <div class="fact-pill" style="background:rgba(96,144,216,0.08); border-color:rgba(96,144,216,0.2); color:#90b8f8;">
+            <strong>Kṛṣṇa in Advaita:</strong> Kṛṣṇa is the Pūrṇāvatāra (complete manifestation of Viṣṇu). The Bhagavad Gītā identifies Kṛṣṇa with Brahman itself — "Aham Ātmā guḍākeśa sarva-bhūtāśayasthitaḥ" — I am the Ātman in the heart of all beings.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="event">
+    <div class="event-dot c-dvapara"></div>
+    <div class="event-card c-dvapara">
+      <div class="event-header" onclick="toggleEvent(this)">
+        <div class="event-meta">
+          <div class="event-date c-dvapara">~3138 BCE (Aryabhaṭa) · ~3067 BCE (B.N. Achar/Astronomical) · ~3067 BCE (most accepted)</div>
+          <div class="event-title-text c-dvapara">The Kurukṣetra War & The Bhagavad Gītā</div>
+          <div class="event-subtitle">महाभारत युद्ध · भगवद्गीता · 18 दिन</div>
+        </div>
+        <div class="toggle-icon">▾</div>
+      </div>
+      <div class="event-body">
+        <div class="body-section">
+          <div class="body-section-title">Background — The Kuruvamśa Crisis</div>
+          <div class="body-text">
+            The Mahābhārata chronicles the conflict between the <strong>Pāṇḍavas</strong> (five sons of Pāṇḍu: Yudhiṣṭhira, Bhīma, Arjuna, Nakula, Sahadeva) and their cousins the <strong>Kauravas</strong> (100 sons of Dhṛtarāṣṭra, led by Duryodhana) over the throne of Hastināpura. After the Pāṇḍavas were cheated in a rigged dice game and exiled for 13 years (12 years forest + 1 year incognito), Duryodhana refused to return even one needle-tip of land. War became inevitable.
+            <br><br>
+            Kṛṣṇa, as a <span class="sanskrit">Sārathi</span> (charioteer) of Arjuna, refused to himself fight — offering his armies to one side and himself as unarmed counsel to the other. Arjuna chose Kṛṣṇa as charioteer. At the start of the battle, Arjuna's courage collapsed at the sight of his teachers, grandfathers, and kinsmen arrayed for death. He dropped his bow and refused to fight.
+          </div>
+        </div>
+        <div class="body-section">
+          <div class="body-section-title">The Bhagavad Gītā — Cosmic Teaching on the Battlefield</div>
+          <div class="body-text">
+            What followed is the <span class="sanskrit">Bhagavad Gītā</span> (Song of God) — 700 verses of the highest philosophical and spiritual teaching in all of human literature. Between the two armies, with battle imminent, Kṛṣṇa reveals the entire structure of reality to Arjuna:
+            <br><br>
+            • <strong>Sāṃkhya yoga</strong> (Ch. 2): The Ātman is eternal, unborn, undying. Bodies are instruments. The soul cannot be killed.<br>
+            • <strong>Karma yoga</strong> (Ch. 3): Act without attachment to fruits. Duty must be performed.<br>
+            • <strong>Jñāna yoga</strong> (Ch. 4): The fire of knowledge destroys all karma.<br>
+            • <strong>Dhyāna / Rāja yoga</strong> (Ch. 6): Control of the mind and meditation.<br>
+            • <strong>Bhakti yoga</strong> (Ch. 12): Devotion as the highest path.<br>
+            • <strong>Viśvarūpa darśana</strong> (Ch. 11): Kṛṣṇa reveals his cosmic universal form — all creation contained in one infinite being. "Kālo'smi loka-kṣaya-kṛt pravṛddho" — I am Time, the destroyer of worlds, grown great.
+            <br><br>
+            The Gītā is the philosophical crown of the Hindu tradition and the clearest summary of Vedānta, including Advaita's core teaching in chapters 2, 13, and 18.
+          </div>
+        </div>
+        <div class="body-section">
+          <div class="body-section-title">The 18-Day War (~3067 BCE)</div>
+          <div class="body-text">
+            The battle at <strong>Kurukṣetra</strong> (modern Haryana) lasted 18 days. Across 18 army divisions (<span class="sanskrit">akṣauhiṇīs</span>) — 7 on the Pāṇḍava side, 11 on the Kaurava side — millions died. Key events: Bhīṣma fell on day 10 (lay on a bed of arrows until the auspicious moment — <span class="sanskrit">Uttarāyaṇa</span>); Droṇa killed on day 15 via deception; Karṇa (the secret elder brother of the Pāṇḍavas) killed on day 17 by Arjuna; Duryodhana killed on day 18 in a mace fight with Bhīma. The Pāṇḍavas won but at tremendous cost — virtually all kshatriya nobility was annihilated. Gāndhārī cursed Kṛṣṇa that his entire Yādava clan would destroy itself in 36 years.
+          </div>
+        </div>
+        <div class="body-section">
+          <div class="body-section-title">Astronomical Dating Evidence</div>
+          <div class="body-text">
+            <strong>Aryabhaṭa</strong> (499 CE) calculated the Kurukṣetra war at 3138 BCE based on a different Kali Yuga starting date. <strong>B.N. Achar</strong> (2000) and <strong>P.V. Vartak</strong> computed planetary positions from Mahābhārata descriptions to 3067 BCE. <strong>Nilesh Oak</strong> places it at 5561 BCE based on his astronomical model. <strong>Sengupta</strong> argues for 2449 BCE. The most widely cited scholarly estimate remains around <span class="highlight">3067–3102 BCE</span>, consistent with the established Kali Yuga start date.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="event">
+    <div class="event-dot c-dvapara"></div>
+    <div class="event-card c-dvapara">
+      <div class="event-header" onclick="toggleEvent(this)">
+        <div class="event-meta">
+          <div class="event-date c-dvapara">~3102 BCE — FEBRUARY 17/18</div>
+          <div class="event-title-text c-dvapara">Kṛṣṇa's Departure — End of Dvāpara Yuga</div>
+          <div class="event-subtitle">कृष्ण निर्याण · द्वापर अन्त · कलि आरम्भ</div>
+        </div>
+        <div class="toggle-icon">▾</div>
+      </div>
+      <div class="event-body">
+        <div class="body-section">
+          <div class="body-text">
+            After the Kurukṣetra war, Kṛṣṇa returned to Dvārakā. <strong>36 years after the war</strong>, Gāndhārī's curse came to fruition — a brawl at a feast led to the total self-destruction of the Yādava clan. Balarāma left his body in meditation. Kṛṣṇa, in the forest, sat in deep meditation when a hunter named Jarā mistook his foot — glowing like a lotus — for a deer's eye and shot an arrow. Kṛṣṇa blessed the hunter and departed his body. At the moment of Kṛṣṇa's passing, <strong>Dvārakā submerged into the ocean</strong> (archaeological surveys in the Gulf of Khambhat/Cambay have found submerged structures dating to ~7500–9500 BCE, though dating is disputed).
+            <br><br>
+            The Bhāgavata Purāṇa (12.2.26-32) states: "At the very moment Kṛṣṇa left Earth, the age of Kali began." This is fixed at <span class="highlight">midnight of February 17/18, 3102 BCE</span> on the Ujjain meridian — the epoch used by all classical Indian astronomy. The Pāṇḍavas, hearing of Kṛṣṇa's departure, installed Parikṣit (Arjuna's grandson) as king of Hastināpura and undertook the <span class="sanskrit">Mahāprasthāna</span> (Great Departure) — the final pilgrimage north to the Himālayas and their ascension to heaven.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ========================================
+     SECTION: KALI YUGA
+     ======================================== -->
+<div class="era-header section-anchor" id="kali-yuga">
+  <div class="era-number">VI</div>
+  <div class="era-label">The Present Age — Kali Yuga</div>
+  <div class="era-title">From 3102 BCE to 428,899 CE</div>
+  <div class="era-devanagari">कलि युग — कलह एवं पतन का युग</div>
+</div>
+<div class="era-divider divider-kali">
+  <div class="era-gem" style="background:var(--crimson);"></div>
+</div>
+
+<div class="timeline reveal">
+  <div class="tl-spine"></div>
+
+  <div class="event">
+    <div class="event-dot c-kali"></div>
+    <div class="event-card c-kali">
+      <div class="event-header" onclick="toggleEvent(this)">
+        <div class="event-meta">
+          <div class="event-date c-kali">FEBRUARY 17/18, 3102 BCE — MIDNIGHT, UJJAIN MERIDIAN</div>
+          <div class="event-title-text c-kali">Kali Yuga Begins — The Iron Age of Strife</div>
+          <div class="event-subtitle">कलि युग आरम्भ · ग्रहयोग · Rare Planetary Alignment</div>
+        </div>
+        <div class="toggle-icon">▾</div>
+      </div>
+      <div class="event-body">
+        <div class="body-section">
+          <div class="body-text">
+            Kali Yuga's commencement is confirmed by multiple lines of evidence. <strong>Aryabhaṭa's Aryabhaṭīya (499 CE)</strong> states he was 23 years old when 3,600 years of Kali had elapsed — placing the start at 3102 BCE. The <strong>Sūrya Siddhānta</strong> uses 3102 BCE as its epoch (day 0) for all planetary calculations. <strong>K.D. Abhyankar</strong> identified this as an extremely rare planetary alignment — all visible planets (Sun, Moon, Mercury, Venus, Mars, Jupiter, Saturn) within a 60° arc near Āśvinī nakṣatra (Zeta Piscium / Revatī), verified by modern astronomy.
+            <br><br>
+            The name "Kali" does not come from the goddess Kālī but from <span class="sanskrit">Kali</span> — the demon of strife, the losing throw of a die, or simply "quarrel." This yuga is characterized by: decline of dharma (to 1/4 of its Satya-Yuga fullness), shortened human lifespans, widespread deception, materialism, weakening of spiritual practice, class confusion, and ecological degradation.
+          </div>
+        </div>
+        <div class="quote-block">
+          "Men will be afflicted by want, disease, and fear. The lifespan, bodily strength, memory, virtue, and intellect will all decrease with each passing yuga."
+          <div class="quote-source">— Viṣṇu Purāṇa 6.1</div>
+        </div>
+        <div class="body-section">
+          <div class="body-section-title">The Kali Yuga Timeline — Historical Events</div>
+        </div>
+        <div class="sub-events">
+          <div class="sub-event">
+            <div class="sub-icon" style="background:var(--crimson);"></div>
+            <div>
+              <div class="sub-event-date">3102 BCE</div>
+              <div class="sub-event-text"><strong>Kali Yuga begins.</strong> King Parikṣit rules Hastināpura. Parikṣit — the last Pāṇḍava descendant — encounters the spirit of Kali Yuga trying to torment a cow (Earth) and a bull (Dharma). He subdues Kali and restricts him to four places: gambling, drinking, prostitution, and slaughter. Parikṣit is later cursed to die of snakebite in 7 days. He spends those 7 days listening to the <span class="sanskrit">Bhāgavata Purāṇa</span> from sage Śuka — the supreme teaching. He dies in samādhi, liberated.</div>
+            </div>
+          </div>
+          <div class="sub-event">
+            <div class="sub-icon" style="background:var(--crimson);"></div>
+            <div>
+              <div class="sub-event-date">~3102–2600 BCE</div>
+              <div class="sub-event-text"><strong>Janamejaya's Serpent Sacrifice (Sarpa-satra)</strong> — Parikṣit's son attempts to exterminate all serpents to avenge his father's death. Āstika (a Brahmin, son of the serpent princess Jaratkāru) stops it. The oral recitation of the Mahābhārata is attributed to this ceremony. The Indus Valley / Harappan Civilization is at or near its peak (~2600–1900 BCE), occupying the same geographic space as the Vedic Sarasvatī-Sindhu culture.</div>
+            </div>
+          </div>
+          <div class="sub-event">
+            <div class="sub-icon" style="background:var(--crimson);"></div>
+            <div>
+              <div class="sub-event-date">~1900 BCE</div>
+              <div class="sub-event-text"><strong>Sarasvatī River dries up</strong> — geological and satellite studies confirm the palaeochannel of the Sarasvatī (Ghaggar-Hakra) dried around this period, consistent with the Ṛg Vedic references to the "mighty" Sarasvatī and the Mahābhārata's reference to its "disappearance into the desert." This event is correlated with the decline of the Harappan civilization.</div>
+            </div>
+          </div>
+          <div class="sub-event">
+            <div class="sub-icon" style="background:var(--crimson);"></div>
+            <div>
+              <div class="sub-event-date">~1500–1200 BCE</div>
+              <div class="sub-event-text"><strong>Composition of the Ṛg Veda</strong> (per Western scholarly dating, though Indian tradition dates it much earlier). The 10 Maṇḍalas, 1028 sūktas, 10,552 ṛcas. Vedic tradition holds these were revealed (<span class="sanskrit">śruti</span> — heard) by ṛṣis in meditative states across many generations, with Kṛṣṇa Dvaipāyana (Vyāsa) organizing them at the start of Kali Yuga.</div>
+            </div>
+          </div>
+          <div class="sub-event">
+            <div class="sub-icon" style="background:var(--crimson);"></div>
+            <div>
+              <div class="sub-event-date">~800–200 BCE</div>
+              <div class="sub-event-text"><strong>The Upaniṣadic Age</strong> — composition of the principal Upaniṣads (Bṛhadāraṇyaka, Chāndogya, Taittirīya, Aitareya, Kauṣītakī, etc.). The philosophical foundation of Advaita Vedānta. Approximate period of the <span class="sanskrit">Rāmāyaṇa's</span> textual composition by Vālmīki and <span class="sanskrit">Mahābhārata's</span> organization by Vyāsa.</div>
+            </div>
+          </div>
+          <div class="sub-event">
+            <div class="sub-icon" style="background:var(--crimson);"></div>
+            <div>
+              <div class="sub-event-date">~563–483 BCE (traditional)</div>
+              <div class="sub-event-text"><strong>Gautama Buddha</strong> — The 9th avatāra of Viṣṇu per most Purāṇic lists (Bhāgavata Purāṇa 1.3.24). The Purāṇic interpretation is that Viṣṇu took Buddha's form to either reform or — esoterically — to lead those with impure minds away from Vedic ritual toward ahiṃsā and compassion (a form of divine stratagem). Historical Buddhism emerged as a reformist movement within the broader Śramaṇa tradition.</div>
+            </div>
+          </div>
+          <div class="sub-event">
+            <div class="sub-icon" style="background:var(--crimson);"></div>
+            <div>
+              <div class="sub-event-date">~321–185 BCE</div>
+              <div class="sub-event-text"><strong>Maurya Empire</strong> — Chandragupta Maurya, Bindusāra, Aśoka. The Arthaśāstra of Kauṭilya (Chanakya). The greatest pre-modern empire of South Asia. Aśoka's conversion to Buddhism and propagation of dharma across Asia.</div>
+            </div>
+          </div>
+          <div class="sub-event">
+            <div class="sub-icon" style="background:var(--crimson);"></div>
+            <div>
+              <div class="sub-event-date">~788–820 CE</div>
+              <div class="sub-event-text"><strong>Ādi Śaṅkarācārya</strong> — The great philosopher-monk who systematized Advaita Vedānta, established the four maṭhas (Śṛṅgerī, Dvārakā, Purī, Jyotirmaṭha), wrote commentaries on the Upaniṣads, Bhagavad Gītā, and Brahmasūtras, and revived Sanātana Dharma across India in a single lifetime of ~32 years.</div>
+            </div>
+          </div>
+          <div class="sub-event">
+            <div class="sub-icon" style="background:var(--crimson);"></div>
+            <div>
+              <div class="sub-event-date">499 CE</div>
+              <div class="sub-event-text"><strong>Aryabhaṭa's Aryabhaṭīya</strong> — Codified astronomical calculations placing the Kali Yuga epoch at 3102 BCE. Calculated the Earth's circumference, gave the value of π, explained eclipses, proposed a heliocentric model of some planets 1000 years before Copernicus.</div>
+            </div>
+          </div>
+          <div class="sub-event">
+            <div class="sub-icon" style="background:var(--crimson);"></div>
+            <div>
+              <div class="sub-event-date">2026 CE — The Present</div>
+              <div class="sub-event-text"><strong>We are 5,127 years into Kali Yuga</strong> — only 1.19% of the way through. 426,873 years remain. The characteristics of Kali Yuga — short lifespans, material focus, religious decline, political chaos — are considered by tradition to progressively intensify. However, the Bhāgavata Purāṇa (12.3.51-52) also states: "Whatever merit one attains by meditation in Kṛta Yuga, by sacrifice in Tretā, by worship in Dvāpara — all that is attained in Kali Yuga simply by hearing and chanting the names of Kṛṣṇa." Kali Yuga is therefore simultaneously the most degraded and the most accessible age for spiritual liberation.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="event">
+    <div class="event-dot c-kali"></div>
+    <div class="event-card c-kali">
+      <div class="event-header" onclick="toggleEvent(this)">
+        <div class="event-meta">
+          <div class="event-date c-kali">~428,899 CE — THE DISTANT FUTURE</div>
+          <div class="event-title-text c-kali">Kalki — The 10th Avatāra & End of Kali Yuga</div>
+          <div class="event-subtitle">कल्कि अवतार · भविष्य · धर्म-पुनर्स्थापना</div>
+        </div>
+        <div class="toggle-icon">▾</div>
+      </div>
+      <div class="event-body">
+        <div class="body-section">
+          <div class="body-text">
+            The Bhāgavata Purāṇa (12.2.18-22) and Kalki Purāṇa prophesy that at the end of Kali Yuga, when dharma has nearly vanished, Viṣṇu will incarnate as <strong>Kalki</strong> — riding a white horse, bearing a blazing sword, to destroy the forces of adharma and re-establish Satya Yuga. Kalki will be born in the village of <span class="sanskrit">Śambhala</span> to a brahmin named Viṣṇuyaśā. He will purify the Earth and initiate the next Mahāyuga cycle.
+            <br><br>
+            After Kalki's advent, a new Satya Yuga dawns — the 29th Mahāyuga begins in the 7th Manvantara. The wheel of cosmic time (Kālachakra) continues its eternal rotation — not toward annihilation, but toward renewal.
+          </div>
+        </div>
+        <div class="quote-block">
+          "Yadā yadā hi dharmasya glānir bhavati bhārata, abhyuttānam adharmasya tadātmānaṃ sṛjāmy aham" — Whenever dharma declines and adharma rises, O Bharata, I create myself.
+          <div class="quote-source">— Bhagavad Gītā 4.7, Śrī Kṛṣṇa</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="event">
+    <div class="event-dot c-kali"></div>
+    <div class="event-card c-kali">
+      <div class="event-header" onclick="toggleEvent(this)">
+        <div class="event-meta">
+          <div class="event-date c-kali">~2.35 BILLION YEARS FROM NOW — END OF BRAHMA'S DAY</div>
+          <div class="event-title-text c-kali">Mahā-Pralaya — The Great Dissolution</div>
+          <div class="event-subtitle">महाप्रलय · ब्रह्म निद्रा · विश्व का अंत</div>
+        </div>
+        <div class="toggle-icon">▾</div>
+      </div>
+      <div class="event-body">
+        <div class="body-section">
+          <div class="body-text">
+            At the end of Brahma's day (4.32 billion years from the Kalpa's start), a <span class="sanskrit">Kalpa-Pralaya</span> (dissolution at the end of a Kalpa) occurs. The Earth and the worlds up to Svarga are dissolved. For an equal period (Brahma's night = another 4.32 billion years), the universe rests in an unmanifest state — the <span class="sanskrit">avyakta</span> — and Viṣṇu sleeps on Śeṣa-Nāga.
+            <br><br>
+            At the end of Brahma's 100-year lifespan (~311 trillion years from now), a <span class="sanskrit">Mahā-Pralaya</span> occurs — the total dissolution of all 14 worlds, including Brahmā himself. All dissolves back into Para-Brahman. Then, after an immeasurable period, a new Brahmā is born, and the entire cosmic play begins again — fresh, complete, eternal.
+            <br><br>
+            In Advaita Vedānta: this cosmic play (<span class="sanskrit">Līlā</span>) is the spontaneous self-expression of Brahman through Māyā. It never truly began (no first cause is needed for the Absolute) and never truly ends — for Brahman, timeless and unchanging, pervades every Kalpa and every void between Kalpas equally.
+          </div>
+        </div>
+        <div class="quote-block">
+          "Avyaktāt vyaktayaḥ sarvāḥ prabhavanty ahar-āgame, rātry-āgame pralīyante tatraivāvyakta-saṃjñake" — At the coming of Brahma's day, all manifestations emerge from the Unmanifest; at the coming of Brahma's night, they dissolve back into that same Unmanifest.
+          <div class="quote-source">— Bhagavad Gītā 8.18</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===== ADVAITA SYNTHESIS ===== -->
+<div style="background: linear-gradient(135deg, #0a0d1e, #0d0a1a); border: 1px solid rgba(201,168,76,0.25); padding: 36px; margin: 60px 0; border-radius:2px; position:relative; overflow:hidden;" class="reveal">
+  <div style="position:absolute; inset:0; background: radial-gradient(ellipse at 30% 50%, rgba(192,176,255,0.04) 0%, transparent 60%), radial-gradient(ellipse at 70% 50%, rgba(201,168,76,0.04) 0%, transparent 60%);"></div>
+  <div style="position:relative;">
+    <div style="font-family:'Cinzel',serif; font-size:10px; letter-spacing:0.35em; color:var(--saffron); text-transform:uppercase; margin-bottom:16px;">Advaita Vedānta — The Final Synthesis</div>
+    <div style="font-family:'Cinzel Decorative',serif; font-size:clamp(16px,2.5vw,22px); color:var(--gold-light); margin-bottom:20px;">Time Itself Is Brahman's Dream</div>
+    <div style="font-size:16px; color:var(--text-mid); line-height:1.85;">
+      From the perspective of <span class="sanskrit">Advaita Vedānta</span>, this entire cosmic timeline — from the first stirring of Māyā through 311 trillion years of Brahma's life — is a <span class="highlight">conceptual construct arising within awareness itself</span>. Brahman is not "in" time. Time arises within Brahman, like a dream within the dreamer. The meditator who recognizes this — who realizes the Ātman as Brahman — is liberated from the Kālachakra entirely. They do not wait for the end of Kali Yuga. They do not ascend through 14 Manvantaras. They are, in the flash of recognition, already the timeless ground in which all Kalpas arise and dissolve.
+      <br><br>
+      Yet the tradition also holds that this cosmic drama — Brahmā creating, Viṣṇu preserving, Śiva dissolving; Rāma walking the earth, Kṛṣṇa dancing in Vṛndāvana, Satī immolating in fire, the ocean being churned for amṛta — is <span class="highlight">not meaningless</span>. It is the infinite self-delight of Brahman, expressing itself in endless forms. <span class="sanskrit">Anantam</span> — Infinite. <span class="sanskrit">Ānanda</span> — Bliss. This is Sanātana Dharma: the eternal way.
+    </div>
+    <div style="margin-top:24px; font-family:'Noto Sans Devanagari',sans-serif; font-size:22px; color:var(--gold-dim); text-align:center; letter-spacing:0.1em;">
+      सर्वं खल्विदं ब्रह्म
+    </div>
+    <div style="text-align:center; font-family:'Cinzel',serif; font-size:11px; letter-spacing:0.2em; color:var(--text-dim); margin-top:6px;">
+      "Sarvaṃ khalv idaṃ brahma" — All this, verily, is Brahman. — Chāndogya Upaniṣad 3.14.1
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div id="footer">
+  <div class="footer-om">ॐ</div>
+  <div class="footer-text">
+    Sources: Ṛgveda · Upaniṣads (Chāndogya, Bṛhadāraṇyaka, Māṇḍūkya) · Brahmasūtras · Bhagavad Gītā · Vālmīki Rāmāyaṇa · Vyāsa Mahābhārata · Viṣṇu Purāṇa · Śiva Purāṇa · Bhāgavata Purāṇa · Mārkaṇḍeya Purāṇa · Matsya Purāṇa · Liṅga Purāṇa · Skanda Purāṇa · Sūrya Siddhānta · Aryabhaṭīya (499 CE) · Vivekacūḍāmaṇi (Śaṅkarācārya) · Spanda Kārikās<br>
+    Modern Research: Pushkar Bhatnagar (Dating the Era of Lord Ram, 2004) · K.D. Abhyankar · B.N. Achar · Nilesh Oak · P.V. Vartak · Carl Sagan (Cosmos, 1980)
+    <br><br>
+    <em>Kālachakra is eternal — this document is a window into its infinite depths.</em>
+    <br>
+    <span style="color:var(--gold-dim); font-family:'Cinzel',serif; font-size:12px; letter-spacing:0.2em;">ॐ तत् सत्</span>
+  </div>
+</div>
+
+</div><!-- /wrapper -->
+
+<script>
+// ===== STARFIELD =====
+(function() {
+  const cosmos = document.getElementById('cosmos');
+  for (let i = 0; i < 220; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    const size = Math.random() * 2.5 + 0.5;
+    star.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%;
+      top:${Math.random()*100}%;
+      animation-duration:${Math.random()*6+3}s;
+      animation-delay:${Math.random()*6}s;
+      opacity:${Math.random()*0.5+0.1};
+    `;
+    cosmos.appendChild(star);
+  }
+  // Add some golden stars
+  for (let i = 0; i < 15; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    const size = Math.random() * 2 + 1;
+    star.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%;
+      top:${Math.random()*100}%;
+      animation-duration:${Math.random()*8+4}s;
+      animation-delay:${Math.random()*8}s;
+      background: hsl(45, 90%, 75%);
+    `;
+    cosmos.appendChild(star);
+  }
+})();
+
+// ===== TOGGLE EVENTS =====
+function toggleEvent(header) {
+  const card = header.closest('.event-card');
+  card.classList.toggle('open');
+}
+
+// ===== SCROLL REVEAL =====
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.05, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ===== AUTO-OPEN FIRST EVENT IN EACH SECTION =====
+document.querySelectorAll('.timeline').forEach(tl => {
+  const firstCard = tl.querySelector('.event-card');
+  if (firstCard) firstCard.classList.add('open');
+});
+</script>
+</body>
+</html>
